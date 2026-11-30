@@ -358,5 +358,41 @@
     "observed": "正文、资源包说明、静态示例及采样帧已读看；制作方法不代替使用确认",
     "gaps": "关联说明无权限；交互、全部源资产和连续音画未完成；具体链接与回执只存本机",
     "read_date": "2026-11-26"
+  },
+  {
+    "parent": "公开工具说明",
+    "url": "https://github.com/hugohe3/ppt-master",
+    "kind": "github",
+    "status": "read_relevant_docs_with_unverified_runtime",
+    "observed": "README、Windows安装、FAQ相关兼容/备份章节和工作流路由；安装与成品、形状与图表数据编辑分开",
+    "gaps": "未安装或实测；作者说明不等于豆包当前实现或达人结果，具体来源与blob版本仅存本机",
+    "read_date": "2026-11-30"
+  },
+  {
+    "parent": "公开工具说明",
+    "url": "https://github.com/yb2460/harness-anything",
+    "kind": "github",
+    "status": "read_relevant_docs_with_unverified_runtime",
+    "observed": "README、WPS说明、PPT引擎；Windows COM及软件前置、模块版本和保存失败边界",
+    "gaps": "未安装或实测；作者说明不等于豆包当前实现或达人结果，具体来源与blob版本仅存本机",
+    "read_date": "2026-11-30"
+  },
+  {
+    "parent": "公开工具说明",
+    "url": "https://github.com/canva-sdks/canva-skills",
+    "kind": "github",
+    "status": "read_relevant_docs_with_unverified_runtime",
+    "observed": "README、编辑与agent-guide说明；宿主连接授权、预览与保存分开",
+    "gaps": "未安装或实测；作者说明不等于豆包当前实现或达人结果，具体来源与blob版本仅存本机",
+    "read_date": "2026-11-30"
+  },
+  {
+    "parent": "当期PC工作场景BF",
+    "source_redacted": true,
+    "kind": "private_source_coverage",
+    "status": "body_and_comments_read_links_partially_observed",
+    "observed": "16URL逐一打开，另1引用文档已读；11参考片页面与部分画面、4分享对话可见内容",
+    "gaps": "执行方向文档无权限；设计示例尾部和实际交付缺失；无连续全音画；具体链接回执只存本机",
+    "read_date": "2026-11-30"
   }
 ]

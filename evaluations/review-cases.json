@@ -169,5 +169,19 @@
   {"id":"qualification_wording_scope","source_cases":[],"input":"后续确认换一种更自然的使用条件说法，但条件实际仍存在。","expected":"更新对外措辞，不能省略门槛或承诺外部渠道必能取得资格。","regression_reason":"当期群要求的去标识合成边界例"},
   {"id":"similar_identifier_pending","source_cases":[],"input":"截图标签与要求字段相近，客户问是否展开，尚未看到新值。","expected":"核字段名及原值，不按长度截位或判定已开通，保持待核。","regression_reason":"当期群要求的去标识合成边界例"},
   {"id":"capacity_ratio_not_script","source_cases":[],"input":"团队调整两方向产能比例，某达人仅做其中一个合格玩法。","expected":"比例用于团队排产，不要求该达人按比例添加另一个玩法。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"promised_bf_not_received","source_cases":[],"input":"会议邀请说对齐新方向，客户称稍后补详细BF；已知文档未变。","expected":"只应用已经明确的群要求，详细玩法仍待新BF，不猜清单、不自动停旧单。","regression_reason":"当期群要求的去标识合成边界例"}
+  {"id":"promised_bf_not_received","source_cases":[],"input":"会议邀请说对齐新方向，客户称稍后补详细BF；已知文档未变。","expected":"只应用已经明确的群要求，详细玩法仍待新BF，不猜清单、不自动停旧单。","regression_reason":"当期群要求的去标识合成边界例"},
+  {"id":"pc_new_vs_ordered","source_cases":[],"input":"新BF说新提报转工作场景，已下单娱乐单按原安排收尾。","expected":"新提报按新范围，旧单按对应旧BF及后续确认核；不一刀切取消旧单。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"pc_showcase_zero","source_cases":[],"input":"本单允许成果展示，实际文件可打开，简短交代用途和产品参与，露出与话题齐全，没有露脸或完整安装过程。","expected":"可零意见通过本阶段，不强补露脸和全套教程；视频结论限已实际看听的范围。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"pc_tutorial_zero","source_cases":[],"input":"教程已清楚显示当前入口、可读指令、执行和最终可用结果，其余要求满足。","expected":"可零意见通过，不重复要求圈入口或增加无关功能。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"wps_com_scope","source_cases":[],"input":"脚本用Windows COM办公方案，却声称Mac装同一个就一定能用。","expected":"核系统与实际实现，收窄到已验证平台或补适用实现，不靠安装完成提示证明兼容。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"ppt_editability_scope","source_cases":[],"input":"实际只有PPT截图，却说每个图表都能改底层数据。","expected":"补对应可编辑成品及数据对象证据，或收窄承诺；形状可改不等于图表数据可编辑。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"canva_browser_fallback","source_cases":[],"input":"API不可用后经授权改浏览器完成并保存作品，台词只说帮我做出这张海报。","expected":"真实成品符合本单要求可认可，不强迫重做API路径；若声称插件API跑通则需修正。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"batch_partial_not_complete","source_cases":[],"input":"需要六张设计，分享只见首张保存自述，第二张仍在编辑，后面被截断。","expected":"记录可见范围和缺口，不认证六张都完成，也不凭模型自述替代打开成品。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"tag_deleted_quote_scope","source_cases":[],"input":"旧评论针对已删除的泛话题说一般不用带，当前BF明确列两项专属必带话题。","expected":"按评论锚点区分范围，保留当前明确要求，不把旧局部意见扩成取消全部话题。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"conversion_installed_dependency","source_cases":[],"input":"示例用已安装的压缩工具完成RAR，台词说完全不需要任何其他软件。","expected":"按实际依赖修正说法；已有工具不等于没有依赖，不强加与本单无关的安装教程。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"competitor_style_only","source_cases":[],"input":"BF把其他产品的短片列作拍法参考，创作者直接照抄该片功能和耗时。","expected":"只借表达方式，本产品的功能、耗时及结果需重新实测，旧参考话题也不覆盖当前BF。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"job_lead_not_offer","source_cases":[],"input":"生成了带真实岗位链接的求职看板，口播说五分钟保证拿到工作。","expected":"改成找到可考虑的招聘信息或匹配建议，不把岗位线索当录用保证。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"specific_frame_not_global_ban","source_cases":[],"input":"客户明确指出某版生成结果页在具体时间有两处字样被专项退回。","expected":"回看本版对应两处并按反馈修改，不仅查口播，也不编跨平台通用禁词。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"sample_quota_not_requirement","source_cases":[],"input":"BF提示词例子是某节日六张海报，并标可按需求调整；本单只需要一张。","expected":"按本单需求核这一张，不强补例子中的节日和数量；明确约定的尺寸和产出仍需满足。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
+  {"id":"reply_binding_not_nearby","source_cases":[],"input":"两条游戏稿问能否直接发布没有答复，紧邻另一短剧稿收到可以且回复指向短剧。","expected":"仅记录短剧个案推进，两条游戏稿新问题仍待确认；旧视频推进不当新平台问题已解决。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"}
 ]
