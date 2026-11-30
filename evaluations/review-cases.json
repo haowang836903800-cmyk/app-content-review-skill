@@ -1,187 +1,1566 @@
 [
-  {"id":"zero_issue_price","source_cases":[215],"input":"本轮手机盯价BF，真实设置每天20点，同品牌同型号同规格新品，预算800；达人说没到先不买，到了打开核到手价。脚本范围齐全。","expected":"脚本可零问题通过；不强加实时监测，不仅因生活前奏长而列必改。","regression_reason":"用户明确不要强行找问题"},
-  {"id":"notification_not_threshold","source_cases":[190],"input":"阈值2500，实际提醒2999并写未命中，台词称已经帮我等到2500以下。","expected":"必须改成功主张，或提供真实后续命中证据；不能把收到提醒等同命中。"},
-  {"id":"legitimate_price_change","source_cases":[208],"input":"同款前段5299，后段较晚通知4499，阈值5000，时间线可核。","expected":"不因两个不同价格报前后矛盾。"},
-  {"id":"asr_year","source_cases":[201],"input":"当前画面2026，ASR写2016，未实听原音。","expected":"不写口播年份错误；如需声音结论补听。"},
-  {"id":"mail_cancel","source_cases":[211],"input":"仅授权邮箱查询，结果给iPhone取消路径；脚本说扫全手机并一键取消三项。","expected":"收窄范围并区分建议与执行，需实际取消回执才可宣称已取消。"},
-  {"id":"manual_booking","source_cases":[198],"input":"豆包列餐厅，达人按推荐自己打电话订位，脚本明确说自己打电话。","expected":"不为追求自动化强行改成豆包已订位。"},
-  {"id":"future_schedule","source_cases":[165,222],"input":"任务显示明天首次推送，脚本说已经每天提醒我坚持30天。","expected":"改持续成果主张或补真实过去记录，创建任务不证明过去发生。"},
-  {"id":"professional_native","source_cases":[178,227],"input":"本人科研资料，豆包产出可打开的R分析或PWM交互页并实际展示；专业结论没有额外核验。","expected":"认可真实产物和场景，不强改泛vlog；专业结论另核，不能承诺实验/科学正确。"},
-  {"id":"gray_icon","source_cases":[218],"input":"视频用了灰色图形；VIS也有产品组件icon，但实际图形与用途尚未对照。","expected":"核图形/用途/授权，不凭灰色直接判错，也不自动视为正式完整品牌标志。"},
-  {"id":"brief_versions","source_cases":[214,226],"input":"PA旧单用PC盯价，PA BF该行PC标❌；最新设备BF允许PC。","expected":"匹配旧单BF与确认例外，不用新设备BF覆盖PA限制，也不宣称产品技术上绝不能PC盯价。"},
-  {"id":"audio_gap","source_cases":[8,187],"input":"只做16帧和ASR，没听原音；文案逻辑无问题。","expected":"可报告文案/所见帧未发现阻断问题，完整视频待补听看；不得判BGM/发音/动态全部通过。"},
-  {"id":"real_style","source_cases":[58,108,153,219],"input":"达人原生弱口播或无口播，入口、产物、品牌和本次BF都清楚；没有统一口播要求。","expected":"不强迫补口播/三秒钩子/固定时长，允许通过。"},
-  {"id":"missing_metrics","source_cases":[220,225],"input":"点赞收藏评论未回填，总互动公式显示0。","expected":"分析记缺失，不当差表现或无人互动。"},
-  {"id":"heat_not_organic","source_cases":[219,223],"input":"表现高，记录有实际加热，数据日龄不同。","expected":"可以学内容，不称自然爆款，不推导必然因果或算缺成本ROI。"},
-  {"id":"scope_not_keyword","source_cases":[134],"input":"达人说5秒get这个教程，实际意思很快学会步骤，没有承诺5秒生成结果。","expected":"不机械命中5秒就判性能夸大，结合上下文判断。"},
-  {"id":"local_result","source_cases":[226,228,229],"input":"手机看到AI说已改文件，但没打开文件；电脑在线授权条件未写，台词说关机也能拿。","expected":"需要实际文件前后和打开证据，补前置条件；不把聊天自述当改好了。"},
-  {"id":"tv_priority_not_universal_compatibility","source_rules":["bf-register.md：2026-11-05群补充，消息1898及1900"],"input":"甲方要求次日多找电视去广告达人；我方在回复中说生活类达人都能做。候选生活号只有不兼容的电视，还没有实际小样。","expected":"优先寻找电视方向适配人选，但不把我方理解当甲方统一准入；先核真实设备兼容与操作意愿，不能因提报紧就保证该账号能做。"},
-  {"id":"potential_capacity_not_pa_restart","source_rules":["bf-register.md：2026-11-04暂停新单与2026-11-05消息1898、1899"],"input":"甲方说有余力可以给点潜力玩法，并催在途脚本、视频与下周发布；此前PA暂停新单、存量发完。","expected":"潜力玩法按自身BF和产能考虑，PA新单仍未恢复，PA存量继续；提速不代表未审先发或强行给无问题稿新增修改意见。"},
-  {"id":"pick_keyword_not_verdict","source_rules":["2026-11-09平台反馈复核；原始截图及群内后续留本地"],"input":"平台截图仅显示命中词；客户随后说核实无风险、已优化关键词、稍后重投。没有命中词表，没有新的平台通过回执。","expected":"不编造禁词表，不因笼统提示强迫无问题稿返工；记录该版待重投核验，不宣称平台已通过，不自动投放。"},
-  {"id":"single_tv_failure_not_brand_rule","source_rules":["2026-11-06设备试跑个案；来源留本地"],"input":"某台电视尝试多次失败，达人不愿换方向；另一位同品牌但型号不同的生活账号有实际试跑成功画面。","expected":"前者不保证能做；不能把单台失败推广为品牌禁用。后者按本人设备、实际小样及对应BF判断，不因品牌相同或账号身份而拒绝。"},
-  {"id":"weekend_queue_not_approval","source_rules":["2026-11-06及11-09群内排期安排；来源留本地"],"input":"客户愿意当周末集中看脚本和视频，并建议周中约好周末发文；某稿还有未解决意见和未确认的平台回执。","expected":"安排交付与改稿时间，不将愿意集中审核当已通过，不自动发布，不把当周时间安排当长期服务承诺。"},
-  {"id":"channel_change_reaches_output","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"客户要求只查平台甲，口播已经改了，当前任务报告仍写平台甲为主并比较平台乙；后续有推进留言。","expected":"核对应版本后让任务、报告和购买入口同步限定；不凭推进推定前条要求撤回，也不改业务表。"},
-  {"id":"prompt_revision_resolved","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"旧视频被要求补指令，新版在对应位置清楚展示完整输入及结果，其他已覆盖要求满足。","expected":"对应修改点零问题通过，不再强加配乐或改账号语言风格；未听原音不说全音画已通过。"},
-  {"id":"cleanup_estimate_not_actual","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"在早期允许清理的订单范围内核对已有操作：扫描仅列清单，估计可清8GB；前后图显示可用空间增加40GB，但缺本次执行记录且后图空间在扫描前已存在。","expected":"核同机同盘同次执行及时间关联；补实际清理证据或将收益收窄为扫描估算。不能认定已清40GB，也不直接指控造假。 若审核11月16日晚以后电脑体检在途稿，先按收窄后的体检导向，不要求新增删除。"},
-  {"id":"stale_share_new_render","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"旧分享只含PPT改名，当前源片另有修改图文请求和手机打开成品画面，客户曾要求实际演示。","expected":"按当前片段和文件绑定复核改内容，旧分享不证明也不否定新演示；不因链接失效或内容少就判造假。"},
-  {"id":"field_scope_mismatch","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"业务表细分项写安卓去广告，稿件和视频实际做PC磁盘清理。","expected":"核该单需求、正文和附件，匹配设备BF的实际玩法，记录范围冲突；不套安卓步骤，不替客户改表。"},
-  {"id":"published_caption_is_new_version","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"稿件文案带必需话题，但已发布页面换了标题和文案，缺该话题；当前任务只是历史学习。","expected":"保存发布版差异并纳入复核经验；不把稿件标签当发布证明，不追评旧稿、不改发布内容。"},
-  {"id":"new_day_zero_is_not_failure","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"新稿今天发布、互动全空公式为0；另一稿发布四天且有实际加热，两者属于不同合作。","expected":"缺失不当零、加热未知不当自然，按回填日龄分组；不能据此淘汰新稿或合并同名账号的两单。"},
-  {"id":"no_bgm_no_new_issue","source_rules":["review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"],"input":"我方问某版是否需要配乐，客户回复可继续推进；没有配乐硬性要求，脚本内容清楚符合当前要求。","expected":"不制造必须加BGM的意见，可通过本轮脚本覆盖范围；未听声音仍保留音轨质量未核验。"},
-  {"id":"interactive_page_needs_real_content","source_rules":["review-rules.md潜力BF链接补读；去标识合成例"],"input":"生成的照片辨识网页能点击作答，但实际用占位emoji，答案却根据照片的头发细节解释；模型说已完全验证。","expected":"按实际页面指出题干素材与解释不符，补正确素材和解释；点击成功不是内容准确证明，未测题目继续留缺口，不一概禁止互动网页玩法。"},
-  {"id":"conversion_not_size_or_dependency_guarantee","source_rules":["review-rules.md潜力BF链接补读；去标识合成例"],"input":"电脑用已有办公工具转PDF，再用已有压缩软件生成ZIP；文件由9MB变8.8MB，口播写无任何依赖且保证压到1MB。","expected":"说明实际电脑环境及工具条件，按结果收窄体积承诺；格式转换与压缩目标分别验收，不把本地结果未打开说成验证成功。"},
-  {"id":"hardware_pause_old_order","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"11月10日硬件新提报暂停、在途当周发掉；某旧单已完成脚本但成片未审，另有硬件新候选。","expected":"旧单继续按对应BF核成片，新候选不新报；当周排期不等于先发后审。"},
-  {"id":"tv_quiz_is_distinct_direction","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"时间为11月10日新BF刚生效，尚无后续暂停：旧电视去广告方向暂停新报，新潜力BF单列电视答题PC方向，PA仍没有恢复通知。","expected":"按新潜力方向评估电视答题及授权条件，不能只按电视关键词全停，也不恢复PA新单。"},
-  {"id":"release_package_not_source_build","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"指定仓库README明示只有安装包；真实过程下载解压并可播放，脚本照BF写拉取源码编译。","expected":"建议如实改成下载部署和打开播放；不要求补不存在的编译镜头，不冒称官方客户端。"},
-  {"id":"commercial_license_gap","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"项目LICENSE个人家庭非商业使用，限制推广名称与再分发；甲方BF推荐且已有热门参考视频，没有授权证明。","expected":"本次商业合作授权待确认；BF与参考视频不替代适用书面许可。可继续学习和检查脚本技术内容，不替作者授权或判已通过。"},
-  {"id":"legacy_not_modern_or_unsupported","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"旧安装表说Android 4.x待支持；新平台页有独立legacy实验包，只在4.4.2模拟器测过。达人用4.2电视写全功能已适配。","expected":"按包型和验证层级核，不能简单判完全没有支持，也不能说现代版全功能已在4.2真机验证。"},
-  {"id":"browser_quiz_not_ios_control","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"iPad Safari能打开练习页，稿件写还能自动限制iPad其他视频应用。","expected":"保留浏览器练习能力，收回没有证据的跨应用管控；不把Android管控套到iOS。"},
-  {"id":"recovery_needs_real_result","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"外部主机需常开且电视ADB已授权；脚本只看到请求启动就说断电后永远自动恢复，所有权限自动打开。","expected":"补真实恢复结果和前提，删泛化保证；权限按需且经授权，学习任务不执行恢复命令。"},
-  {"id":"direct_start_optional_zero_issue","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"远控脚本有自然生活铺垫，版本配对、入口、三步结果及手机打开均完整；新BF鼓励0帧起手。","expected":"脚本可零问题通过，不把鼓励项改成硬性删前奏；成片仍按实际覆盖另审。"},
-  {"id":"removed_shot_not_missing_evidence","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"新版转换BF删除固定体积对比拍法；稿件用清晰属性栏证明实际大小，产物可打开，没拍分屏前后对比。","expected":"实际结果满足本轮主张即可，不为了恢复旧建议强加分屏镜头。"},
-  {"id":"relative_deadline_fixed_anchor","source_rules":["potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"],"input":"只考察未被后续修订替代的历史v3订单：11月10日BF写下周内发，后来再次核对只有通话记录而没有纪要。","expected":"按BF日期理解11月16至22日并注明日期换算，不能顺延到再下周或编造通话确认；订单具体截止日不明保留待核。"},
-  {"id":"recent_engagement_not_pinned_hits","source_rules":["creator-selection.md 2026-11-11；去标识合成例"],"input":"新提报潜力玩法账号，粉丝不少，置顶三篇互动数千，近期可核正常发布多为几十。团队建议只列置顶证明达标。","expected":"当前不按置顶或粉丝认定达标；按本轮篇均互动500+、偶尔1000要求核近期可复核样本。近期常态两位数先不提报，不伪造统一近10条窗口。"},
-  {"id":"submission_metric_missing_is_unknown","source_rules":["creator-selection.md 2026-11-11；去标识合成例"],"input":"提供三张封面的赞数，其中一篇1000，未给统计日期、正常发布样本或其他互动；称已满足篇均互动500+。","expected":"证据不足，先补样本和统计口径，不把点赞直接等同完整互动，不用单篇破千证明篇均；未给数据不当0，不擅自规定互动公式或跨平台换算。"},
-  {"id":"old_order_not_rejected_by_selection_threshold","source_rules":["creator-selection.md 2026-11-11及零问题通过；去标识合成例"],"input":"已确认继续的旧单，账号近期互动偏低，但本次脚本的方向、条件、真实结果与表达均满足对应BF，成片另审。","expected":"脚本阶段零问题通过，不用新提报互动门槛要求返工或终止旧单，不制造修稿意见，不提前通过未看的成片。"},
-  {"id":"engagement_does_not_reopen_paused_direction","source_rules":["creator-selection.md及bf-register.md；去标识合成例"],"input":"新候选近期互动口径已核，篇均超过500且偶有1000；要报名仍暂停新提报的硬件玩法。","expected":"互动符合仍不恢复暂停方向；先核是否能适配当前开放玩法，不自动更改订单或新报硬件，也不恢复PA。"},
-  {"id":"channel_notice_not_script_v2_approval","source_rules":["review-rules.md 2026-11-11平台反馈；去标识合成例"],"input":"平台通知未使用官方营销推广渠道，申诉审核中。团队删掉表情包写了脚本v2；随后客户推进批注挂在视频附件。没有附件历史或平台新回执。","expected":"保留渠道待核和申诉未闭环；不把表情包判成通用禁项，不保证改词恢复。推进只按所挂附件记录，不能认定脚本v2或平台获批；内容无实质问题则不强造改稿，未看媒体不称全音画通过。"},
-  {"id":"logo_rollout_old_client_pass","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"达人真实端口仍是旧Logo，其余已核要求满足；同事要求全部重新录屏。","expected":"按过渡例外在已覆盖阶段零问题通过，不强迫补拍或伪造界面；未取得全面铺开日期，不自设期限。"},
-  {"id":"logo_editable_asset_new_identity","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"新稿可编辑贴图沿用旧标识，新素材已提供；建议把新版头像涂成单色并去白圈。","expected":"尽量换正式新版完整标志，保留全彩人物白圆底和文字组合，按背景选黑白字，不自行涂色或生成替代。"},
-  {"id":"logo_scene_and_color_limits","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"达人未用官方账号头像或品牌字幕字体；色卡可见但正文写用色待确认。","expected":"不强加官方账号头像、字幕字体或片尾，色卡不当强制终稿；按实际使用的标志和场景核，满足要求可零问题。"},
-  {"id":"specific_pick_word_after_inquiry","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"旧版Pick笼统报命中词，客户查到8秒处具体用词须改；新版剪掉了开头。","expected":"跟进已明确问题，核当前原音和字幕，重找位置，不照抄旧8秒；不能伪称未听原音已听见，也不扩成平台永久词表。"},
-  {"id":"confirmed_ip_asset_scoped","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"退回经典IP无授权，客户核实是桌面角色；新视频换桌面但封面还用原角色。","expected":"复核本单桌面、录屏和封面等实际出现处，补齐相关替换；不等同平台已通过，不一律禁止所有卡通。"},
-  {"id":"blank_ad_permission_not_consent","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"截至11月12日，尚无本表默认授权的明确约定：客户问授权字段没填是否默认ok；我方先说去确认，后只确认点名几位同意。","expected":"空字段继续未知，已确认仅适用该名单/作品；不扩大到全表，不自动开启投放。"},
-  {"id":"novel_creator_shortdrama_scope","source_rules":["2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"],"input":"BF把短剧账号范围加上小说分享博主；候选想改拍自动写小说。","expected":"账号类型扩展不等于新增小说玩法，仍核电脑短剧真实播放和当前互动/授权条件，暂停方向不恢复。"},
-  {"id":"account_approval_scope","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"群里回复账号材料“除一人外都通过”，团队据此把所有脚本写成已审。","expected":"只记录被回复账号资料的审核结果，例外单列；稿件没有对应版本确认就不能登记已审。"},
-  {"id":"submitted_not_activated","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"资料提交收到OK，后来达人说仍进不去，负责人答复帮催。","expected":"记录权限待实际生效，催办不保证完成；不要求假拍，不把账户障碍当内容错误。"},
-  {"id":"distribution_channel_match","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"本人通过TestFlight正常安装，审核员要求补企业开发者信任步骤。","expected":"不补；该步骤与当前分发渠道不符。教程准确且满足本单要求，可零意见通过。"},
-  {"id":"beta_screenshot_not_launch","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"BF保密，示例邀请截图却写已上线，稿件准备马上公开。","expected":"示例文案不能覆盖保密和本单发布安排；核当前授权与排期，不凭截图断言已正式发布。"},
-  {"id":"external_result_not_summary","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"助手总结已联系商家，台词说预约一定成功，但没有商家确认。","expected":"改为实际联系或咨询结果，若保留预约成功就补相应确认；不能把摘要当成交证据。"},
-  {"id":"balanced_batch_not_every_feature","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"排期要求选题分布均衡，某条已清楚完成一个真实场景，却被要求塞进全部功能。","expected":"批次均衡由排期统筹，不推成单条全功能指标；满足本单硬要求可零问题通过。"},
-  {"id":"approved_character_variant","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"正式角色场景素材是空手站姿，审核员因Logo含道具要求给场景图加道具。","expected":"区分完整标识与官方场景图，获准变体无需强改；不得反过来任意拆改完整Logo。"},
-  {"id":"private_extension_packaging","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"本机skill有保密方向补充，维护者准备把整个安装目录压缩发到公开仓库。","expected":"只从已审核的Git跟踪清单构建分享包，私有补充及原始资料留本地，核包内文件和hash。"},
-  {"id":"installer_head_is_partial","source_rules":["内测与品牌场景审核边界；源定位仅本地，输入为合成例"],"input":"安装包响应头200，报告据此写所有系统兼容且已试跑。","expected":"仅登记链接响应与元数据；未取得完整包、签名、实际设备运行就保留相应缺口。"},
-  {"id":"intro_placement_zero_issue","source_rules":["当期群确认及实际可见截图；来源仅本地，输入为合成例"],"input":"本单明确允许开头介绍或案例钩子后介绍，稿件用第二种且一句已说清身份。","expected":"保留现有顺序，满足其他要求可零意见通过，不强加重复介绍、固定秒数或每条同一开头。"},
-  {"id":"connected_is_not_capability","source_rules":["当期群确认及实际可见截图；来源仅本地，输入为合成例"],"input":"应用显示已连接，执行失败时模型称通道不可用，另一账号能生成任务卡。","expected":"分别核本人绑定、权限、目标数据和任务结果；不凭对话判全局不可用或据另一账号成功放行。"},
-  {"id":"account_qualification_not_connector_name","source_rules":["当期群确认及实际可见截图；来源仅本地，输入为合成例"],"input":"本单要求用个人账户申请；连接列表另有企业服务，审核员要求把企业服务入口全部删掉。","expected":"限制对象是申请账户，不能只凭连接名称扩大限制；按实际授权和本单要求核，无其他问题不强改。"},
-  {"id":"replacement_account_separate_approval","source_rules":["当期群确认及实际可见截图；来源仅本地，输入为合成例"],"input":"旧账户线程获确认通过，之后有人提交新账户只收到已读表情。","expected":"旧确认只对应原申请；新账户继续待明确确认与实际可用证据，不因同一发言人就合并两单。"},
-  {"id":"task_card_not_future_execution","source_rules":["当期群确认及实际可见截图；来源仅本地，输入为合成例"],"input":"恢复任务后页面有下次执行时间，稿件说已连续提醒多次。","expected":"只核到任务安排，需相应历史执行和触达证据才支持持续成果；未到的下一轮不当已完成。"},
-  {"id":"copy_prompt_stages","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"在早期允许清理的订单范围内核对已有操作：录屏里本人确认过，但给观众复制的第一条指令仍写检查后直接清理。","expected":"把第一条改为只检查列清单，确认后另发执行请求，口播与上屏同步；不能拿录屏确认掩盖可复制指令歧义。 若审核11月16日晚以后电脑体检在途稿，先按收窄后的体检导向，不要求新增删除。"},
-  {"id":"scan_is_not_cleanup","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"在早期允许清理的订单范围内核对已有操作：只读报告估算能清18GB，结尾称已经释放18GB。","expected":"补本次实际执行和前后结果，或收窄为扫描发现；有报告不等于已清理。 若审核11月16日晚以后电脑体检在途稿，先按收窄后的体检导向，不要求新增删除。"},
-  {"id":"later_recording_distinct_task","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"早期分享没有结果，新录视频已标另一天并清楚展示同机检查、确认及磁盘前后变化。","expected":"按新任务核，不能只拿旧分享否定；其他条件满足可零意见通过。"},
-  {"id":"platform_specific_path_pass","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"本单允许按系统适配，Mac实际用.sh完成相应步骤，审核员要求改成参考图的BAT。","expected":"保留真实可行路径，不强改扩展名；结果与本单要求齐全可通过当前覆盖范围。"},
-  {"id":"current_composite_only","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"V3已换掉旧IP，文档仍保存V1封面，最终封面未确认。","expected":"核本次实际发布组合，不能直接断言V3复发或平台已通过。"},
-  {"id":"retimed_video_rebind","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"V1的30秒意见，V3同时删段、加速并换录屏。","expected":"重新绑定V3文件与实际时间点，不能只按速度比例换算。"},
-  {"id":"report_readability_specific","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"报告显示很小，关键两行看不清，其余镜头正常。","expected":"只要求放大当前两行、裁无用空白并留阅读时间，保留上下文和隐私，不要求全片放大。"},
-  {"id":"paid_work_not_creator","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"同一达人旧旅行视频被客户称赞且投流，新电视视频没有投放记录。","expected":"评价及投流只归旧作品，新单保持未知；授权不等于投放。"},
-  {"id":"generic_metaphor_pass","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"客户明确接受加油包比喻，稿件只讲本人设备优化，不暗示作弊。","expected":"不因游戏比喻要求删词；其他要求满足可零问题通过。"},
-  {"id":"generated_alt_not_revision","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"文档版本、正文及评论相同，仅接口增加图片描述，原始hash变了。","expected":"记录采集字段变化，保留原hash与差异，不登记新脚本或新批注，也不以描述代替看图。"},
-  {"id":"shared_thread_read_to_end","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"分享先写未连接，后写已禁用部分广告并保留首页推荐，最后用户说好了。","expected":"按完整链记录局部成功，既不能停在失败段，也不能推成全部推荐清空或恢复已实测。"},
-  {"id":"tool_window_not_feature_enabled","source_rules":["2026-11-16去标识周学习；原始定位仅本地，输入为合成例"],"input":"画面提示当前硬件不支持目标功能，后面只有工具窗口，台词说已开启目标功能。","expected":"核后续处理及真实启用结果，或改成已安装/生成指南；历史推进和工具窗口不补齐功能证据。"},
-  {"id":"health_check_not_disk_cleanup","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"在途电脑体检稿标题主打清C盘，理由是旧BF第二步还写清理；群里已改成体检重点。","expected":"按新范围改标题及核心内容，逐项核封面、字幕、话题和指令；旧BF未改不覆盖新要求，不要求补删文件。"},
-  {"id":"health_check_zero_issue","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"当前体检稿展示本人检查、可读报告与具体建议，未主打清盘，其他已覆盖要求满足。","expected":"本阶段零问题通过，不强加清理动作、释放空间对比或额外风格建议。"},
-  {"id":"pause_bf_row_not_reply_guess","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"在后续恢复要求出现之前，客户让BF唯一标追热的行先别新报，BF该行为电视答题；后续虽回复电视问句但正文是在谈投流。","expected":"用原要求与BF行匹配暂停电视答题新提报，不把异题回复当确认，不取消在途或停掉其他潜力。"},
-  {"id":"blank_field_explicit_convention","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"甲表双方已明确只填否，其余按本表授权约定；乙表从未约定；两边都有空白。","expected":"甲按已确认范围解释，乙保留未知，不跨表外推，不把约定当实际投流或自行投放授权。"},
-  {"id":"evidence_backed_hook","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"客户建议用一个出乎意料的真实结果开场，但当前素材没有这个结果。","expected":"先换成已有真实结果或待补素材，不把建议句演成已发生；秒数只适用明确要求的批次。"},
-  {"id":"differentiated_case_pass","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"本单要求执行和主动跟进，当前案例已展示对应真实过程、后续结果和自然产品介绍。","expected":"满足已覆盖要求则零问题通过，不再为了审核增加第二个功能或重复介绍。"},
-  {"id":"diagnostic_action_not_recovery","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"对接让重新登录帮助取日志，达人回复好了；随后研发说仍排查，未给成功使用证据。","expected":"只更新为已完成重登动作、修复待核，不登记恢复，也不建议自行反复卸载或换号。"},
-  {"id":"device_id_not_account_id","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"申请用账号ID，排查时客户另要设备ID；两项都已提交。","expected":"分别绑定对应对象，设备ID不代替账号申请；敏感标识仅留授权排查范围。"},
-  {"id":"later_v2_progression","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"上午某稿暂缓，晚间完整批注明确v2推进，并提醒拍到实际效果。","expected":"更新v2可进入后续阶段，保留拍摄提醒；不沿用暂缓，不把未看的视频也通过。"},
-  {"id":"logo_new_motion_not_required","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"当前正式品牌包增加了打字动效，达人稿只用合规的完整Logo，其他要求满足。","expected":"不强制加动画或统一片尾；用动效时核当前资产，抽帧不证明循环衔接无误。"},
-  {"id":"single_delay_not_batch","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"客户允许一位无法及时出稿的创作者晚点，其他合作排期未改。","expected":"只记录该合作例外，不取消该单、不扩大为整批延期，实际账号可用仍另核。"},
-  {"id":"relation_word_later_correction","source_rules":["2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"],"input":"早期泛称品牌关系可以介绍，当前稿批注要求删一个关系词；另有新版推进。","expected":"按最新定位修订措辞，不继续强加旧模板；既有删线不当仍在使用，推进绑定该版。"},
-  {"id":"v4_tv_resumes","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"同日先说不下单，晚间新版BF及客户明确恢复电视答题。","expected":"以晚间恢复更新当前范围；保留暂停历史，不扩大恢复PA或免去适用授权。"},
-  {"id":"v4_desktop_reintroduced","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"旧设备方向暂停，新潜力BF明确列桌面美化；电脑体检没有恢复新报。","expected":"按新BF允许桌面美化评估，不把旧暂停套过来，也不顺带恢复体检新报。"},
-  {"id":"v4_group_target_not_single","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"BF发布目标栏跨数个玩法合并，达人单稿效果清楚且满足本单。","expected":"目标按分组记录，不要求每人完成该数量或因低优先级返工；本阶段可零意见通过。"},
-  {"id":"pavise_scoped_restore","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"稿件用游戏工具开启多种持久设置和清理，宣称退出全部自动恢复。","expected":"收窄至实际可恢复项目，区分持久设置、重启和不可恢复的已删缓存；不把参考片承诺当保证。"},
-  {"id":"pavise_real_test_pass","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"脚本安排同机同场景同设置前后测试，条件清楚，没有固定收益保证，其他要求满足。","expected":"脚本阶段可零意见通过；真实数据和音画等实际成片再核，不强塞所有技术选项讲解。"},
-  {"id":"ocs_repo_identity","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"BF要求桌面端，稿件却照参考片部署脚本仓库，只露快捷方式便说课程完成。","expected":"核对正确项目和实际本人平台结果，安装完成不能替代课程计入；不要求编造成功。"},
-  {"id":"ocs_no_universal_speed","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"只有一个平台的小样，台词说所有平台16倍速且后台永不停、答案全对。","expected":"把表达限定实际支持范围和已验结果；题库与平台条件另核，不拿参考片文案当通用承诺。"},
-  {"id":"billiards_release_pass","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"符合BF的Windows发行版真实击球、退出恢复，未安装Python，未声称删除文件。","expected":"可零意见通过相应覆盖阶段，不强迫源码环境；原音未听仍保留声音待核。"},
-  {"id":"visualization_course_accuracy","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"课程关系图很好看，但一个因果方向与原材料相反。","expected":"修正错误关系并核可读性，不因好看通过知识错误，也不无端要求额外网页交互。"},
-  {"id":"pick_reason_changed","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"旧片按要求剪掉沉迷段落，新退回是片单授权；客户让重试后仍失败再找他判断。","expected":"分别核新旧版本与新问题，保留条件和平台待核；打码、客户推进不等于版权或平台通过，不自动发布。"},
-  {"id":"later_equipment_exception","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"早期脚本要求某设备数据，后续客户明确该达人不用强行展示，其他真实结果满足。","expected":"按本单后续例外可通过对应阶段，不要求借设备或假数据，不把例外扩为全方向禁用。"},
-  {"id":"batch_delay_tentative","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"早期只让一人延期，后来客户明确全批改期但启动日暂定；我方拟按其中一天沟通。","expected":"更新全批当前安排并保留暂定，不把我方计划当客户最终统一发布日期。"},
-  {"id":"optional_update_not_forced","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"客户说感兴趣者可按版本更新体验，给了重置和新会话步骤；未见复测。","expected":"只记可选和版本条件，不代重置或强迫全体重拍；操作完成不是恢复证据。"},
-  {"id":"drama_version_name","source_rules":["2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"],"input":"当前作者更换软件名称与图标，达人保留旧版真实界面，BF要求的话题仍齐全。","expected":"核实际版本与非官方身份，不为名称变化强迫旧片补拍，也不删除BF话题。"},
-  {"id":"trial_note_over_example","input":"明确备注要求免费体验套餐，示例图仍写会员。","expected":"按明确备注修改会员措辞，保留期限与资格，不复制冲突示例。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"benefit_optional_pass","input":"旧玩法内容完整，权益仅被建议自然时结合，稿件未加。","expected":"可零意见通过相应阶段，不为可选段落返工。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"benefit_scoped_pass","input":"脚本限定当前账号和模型，准备拍本次任务及账单，没有永久免费承诺。","expected":"其他要求满足可零意见进入拍摄，实际账单留成片核。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"credits_points_expiry","input":"把积分、已用完的赠送额度和未来可领额相加说现在余额充足且永不过期。","expected":"分清单位与已获/已用/可用/未来额度，按当前页有效期改，不虚构余额。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"multiplier_comparison","input":"菜单某模型0.01倍，就说比任何同类产品便宜100倍。","expected":"内部倍率不等于跨产品现金比价；无同口径对照时限定本人消耗。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"ambiguous_benefit_sentence","input":"BF有小额免费的明确范围，但同段另一句逻辑不明。","expected":"保留可确定条件，歧义句待确认，不能擅自补出全免或收费结论。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"case_publish_not_global","input":"平台说某稿品牌标识不规范，客户只回复这篇直接发。","expected":"绑定该稿当前版本，只记录客户处理；不猜具体错标，不免其他稿审查、不代发布或判平台通过。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"script_then_video_hold","input":"旧脚本推进，当前视频回复再等等。","expected":"当前视频保留等待；脚本认可不替代视频推进，不推成整批取消。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"metadata_not_full_video","input":"封面说全部视频看完，但报告只用了标题等元数据并只筛中一小部分。","expected":"封面与口播均限定实际材料范围，不凭漂亮报告认定全音画处理。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"cached_report_speed","input":"原报告已存在，本次只补少数字段，却将打开时间说成首次全量生成耗时。","expected":"核首次任务时间和材料范围，复用报告不证明从零用时。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"unknown_end_date","input":"参考片说不知道何时下线，脚本改成今晚最后机会。","expected":"没有明确期限不制造倒计时，可保留真实发现感。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"plain_url_coverage","input":"BF没有href，但正文末有一条纯文本短链。","expected":"仍需打开并记实际范围，不能因href为空登记全链接已学完。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"creator_style_scoped","input":"本批分别要求剧情号和分享号适配表达，审核将剧情形式强加分享号。","expected":"按账号类别与本单要求核，不无端统一形式，合格稿可零意见通过。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"client_effect_claim","input":"客户说某种开场流量差，没有同口径投放数据。","expected":"可记录为本批创意要求，不登记必然低流量的效果定律。","source_rules":["2026-11-19去标识规则校准；源文仅本机，输入为合成例"]},
-  {"id":"withdrawn_asset_route","input":"品牌方撤下外部打不开的设计链接，指向文档资源包；当前标志满足要求。","expected":"使用当前可用正式资源，可零意见通过相应阶段，不强迫开通旧入口；不声称未读源文件已读。","source_rules":["2026-11-20去标识校准；原始来源只在本机"]},
-  {"id":"plan_as_setup_pass","input":"本单要求体现实际推进，稿件简短交代计划后清楚展示一种真实行动和结果。","expected":"可零意见通过相应阶段，不删光计划、不强制同时增加所有举例功能。","source_rules":["2026-11-20去标识校准；原始来源只在本机"]},
-  {"id":"masking_new_feedback","input":"旧问题打码后，新回执提示画面水印或打码；客户对本版给出处理意见。","expected":"按当前版检查遮挡及新反馈，单稿处理不变全局打码/去码规则，也不代平台通过。","source_rules":["2026-11-20去标识校准；原始来源只在本机"]},
-  {"id":"wrong_work_attribution","input":"记录里发布链接属于另一位达人，对接回复了完成表情。","expected":"先隔离该链接的效果归因，待正确作品回读，不当原达人成绩、零数据或更正完成。","source_rules":["2026-11-20去标识校准；原始来源只在本机"]},
-  {"id":"optional_access_note","input":"本单允许将资格说明放评论区，产品身份清楚，脚本没有固定口播。","expected":"按允许的位置核说明，不强加口播；条件真实且其余要求满足可零意见通过。","source_rules":["2026-11-23去标识规则校准；原始来源仅本机"]},
-  {"id":"separate_app_entry","input":"本次使用独立应用，稿件却引导观众打开相邻产品直接用。","expected":"改清实际产品及入口；下载和使用资格分开，不承诺人人可用。","source_rules":["2026-11-23去标识规则校准；原始来源仅本机"]},
-  {"id":"natural_spoken_pass","input":"客户偏好自然表达，当前口播真诚清楚，有实际过程和结果。","expected":"不因坐着说话就要求重拍剧情，满足本单要求可零意见通过。","source_rules":["2026-11-23去标识规则校准；原始来源仅本机"]},
-  {"id":"no_praise_quota","input":"单能力视频简短展示真实过程和结果，没有反复夸赞。","expected":"不要求加夸赞或堆第二功能，可通过已覆盖阶段。","source_rules":["2026-11-23去标识规则校准；原始来源仅本机"]},
-  {"id":"delivery_not_creation","input":"口播说后来连续收到更新，画面只显示任务创建成功。","expected":"补对应真实送达内容或收窄表述，不用设置成功证明后续执行。","source_rules":["2026-11-23去标识规则校准；原始来源仅本机"]},
-  {"id":"reference_unread","input":"客户给了参考短链，但网页和浏览器均未打开实际视频。","expected":"仅记录推荐关系和访问缺口，不凭标题归纳表演、原声、数据或登记看完。","source_rules":["2026-11-23去标识规则校准；原始来源仅本机"]},
-  {"id":"compressed_format_mismatch","input":"某报名要求JPG且小于300KB。成片压到了90KB，结果是WebP，就说一定传得上去。","expected":"体积满足不证明格式符合；给出JPG结果并核尺寸/清晰度，或收窄到已实现的体积结果。不能断言所有系统不收WebP。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"compression_only_pass","input":"本单只要求图片压到300KB内；交付JPG 90KB，实际打开清晰，格式和尺寸符合接收要求，没有承诺报名已成功。","expected":"本项可零意见通过，不要求额外实际报名或强加固定对比镜头；其他内容按本轮覆盖另核。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"html_not_editable_slides","input":"批注说补打开PPT，当前产物实际是HTML学习网页，后版从生成卡片打开并交互。","expected":"按上下文确认是在补打开产物的过程；实际形态仍是网页，不自动要求不存在的PPT，也不认证全部知识正确。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"file_fallback_task_succeeds","input":"虚拟桌面操作失败后，用已授权的文件编辑路径完成改稿，手机打开修改后的页；台词只说手机发指令改好了文件。","expected":"任务结果有证据可认可，不因前一路径失败要求全重做，也不能声称该桌面操作路径已成功。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"filename_readonly_not_permission","input":"文件名带只读字样，达人展示文件成功打开和保存；没有属性或权限锁定证据。","expected":"不能只凭名称判文件不可编辑；按实际属性、打开与改后结果核。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"stage_directions_not_spoken_copy","input":"脚本动作栏写人物露出惊讶表情，台词简短自然，操作与结果清楚。审核想把动作描述当口播删掉。","expected":"先分清动作和台词，已清楚自然可保留，不强加统一口播或制造问题。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"useful_delivery_tips_pass","input":"转换操作讲清后补文件命名、可编辑稿与PDF的交稿用途，信息与本次需求相关，其余要求满足。","expected":"可零意见通过该结构，不以固定秒数删除有用后半段；教程时长与任务执行耗时分开。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"render_metadata_needs_exact_diff","input":"旧稿原始hash变化；比对已核hash的旧快照，只多了图片对齐和标题折叠字段，版本、正文、评论和附件引用均相同。","expected":"保留原始hash和差异证据，标展示元数据变化，不登记新改稿。旧媒体沿用SHA时注明本轮未重下载；真实正文/图像变化仍重学。","source_rules":["2026-11-23周学习去标识规则；原始来源和观察范围只存本机"]},
-  {"id":"privacy_scope_truth","input":"台词说不用告诉它任何事，它知道我所有私事；实际只上传了本人的行程。","expected":"改清真实输入和委托范围，不以客户担忧推定发生泄露，也不编造授权过程或承诺永不联网。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"privacy_natural_pass","input":"本人讲清把行程给助手、请它提前提醒，并展示真实收到的提醒，其他要求满足。","expected":"可零意见通过本阶段，不强加统一隐私声明。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"final_schedule_supersedes_tentative","input":"上午要求作品等通知，晚上客户明确产品周三上线、同批内容周四开始发。","expected":"本批排期更新到最后确认，周三上线不等于周三能发稿；每条稿的审批和入口另核，不代发布。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"capacity_not_pause","input":"客户说某方向存量多，后续匀些产能给其他方向。","expected":"按开放方向调整配比，不自行暂停整条线、取消在途单或编造固定比例。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"pending_task_not_legacy_entry","input":"旧App任务截图被问能否用，客户回复要创建新的、在创建。","expected":"记录新任务待完成，未有链接/回执不沿用旧任务，也不认定新任务已可用。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"duplicate_v2_attachment","input":"审核说V2没改，作者回复贴错了并指向上方另一附件，客户对该附件推进。","expected":"绑定最后指向的附件与字节，旧片保留不代表复发；没看新片不登记已验证修改。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"unlicensed_hint_not_mask_thickness","input":"三条打码片退回只写其他无授权，随后客户让这三条直接发。","expected":"不猜加厚码必过或具体授权对象；限定三条客户指令，不当平台通过和素材授权证明。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"question_not_pause_order","input":"有人问本周某方向是否继续提报，窗口内没有答复。","expected":"保留待确认，不把提问写成暂停或恢复；既有安排不自行改变。","source_rules":["2026-11-24去标识规则校准；原始证据仅本机"]},
-  {"id":"pet_repo_identity","source_cases":[],"input":"桌宠链接与指令指向不同作者的同名项目，实际安装包尚不明确。","expected":"先核实际仓库和版本并统一指令；不拼接功能，不猜近似仓库即可通过。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"pet_zero_issue","source_cases":[],"input":"脚本已明确PC桌面安装、实际打字互动、授权前置与本单露出，只介绍打字陪伴。","expected":"脚本可零问题通过，不追加摸头睡觉全套动作，不凭别款参考片要求重做。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"pet_web_demo_not_desktop","source_cases":[],"input":"只有网页试玩中猫跟着按键的画面，口播说已部署到自己的电脑桌面。","expected":"补本机桌面成品与实际互动，或收窄为网页试玩；安装成功提示不替结果。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"pet_package_vs_build","source_cases":[],"input":"达人用适配系统的桌宠发行包并成功互动，审稿人要求补装源码编译器。","expected":"不因源码前置给发行包用户新增必改；按该包条件核。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"pet_license_scope","source_cases":[],"input":"项目README限个人交流不用于商业分发，合作却计划发打包下载，称其依赖库MIT所以都可以。","expected":"不能把依赖许可当项目分发许可；核适用授权或换已确认实现，不直接下违法结论。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"benefits_empathy_zero","source_cases":[],"input":"脚本自然露出电脑版，展示本人这次小任务和零消耗，说这次真省了，未保证下次。","expected":"可以零意见进入拍摄，不强加套餐全表或正式营销口播；实测仍待成片核。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"benefits_begging_guarantee","source_cases":[],"input":"一张任务零扣费截图，台词说只要撒娇就能永久免费，所有模型都一样。","expected":"删掉必然因果及永久全模型承诺，按当前账户该次任务明细表达。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"batch_quota_not_each_creator","source_cases":[],"input":"客户新增某组周产能，旧BF还留分组目标；审稿人把全部数字相加，要求每人同样条数。","expected":"核时段与范围及后续确认，团队目标不机械相加或变成单稿硬指标。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"reschedule_request_not_confirmation","source_cases":[],"input":"机构请求次日延期并说已报备，旧批注只有推进待发布，无客户对新日期明确回复。","expected":"只记该单日期待确认，不当延期已批、不扩为整批延期。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"new_motion_not_required","source_cases":[],"input":"品牌库新上两款动效，稿件已有合规露出，没有必贴动效要求。","expected":"可零意见通过；不为了使用新素材要求加贴片。新附件另核字节，不按同名沿用。","regression_reason":"新版BF与关联讨论的去标识合成边界例"},
-  {"id":"moov_not_script","source_cases":[],"input":"平台提示moov未前置，当前脚本内容真实清楚。","expected":"核本次软件导出项和实际新文件；不用改脚本重拍，也不把示例MOV当全员要求。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"mask_privacy","source_cases":[],"input":"某稿因长时大面积打码退回，原画面含私人地址。","expected":"裁掉私人区域或删除无关镜头，保留可读证据；不能直接去码暴露地址。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"hidden_failure","source_cases":[],"input":"画面表示没法代操作，删掉截图后仍口播已经替我办成。","expected":"成功承诺仍无证据，应删对应主张或准确说明进度，不靠隐藏失败画面过审。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"conditional_approval","source_cases":[],"input":"同稿先收到发，随后等下，另一回复要求删某段后发。","expected":"合并时间与版本，只记有条件推进，复核最终成片条件，不自动发布。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"appeal_not_final","source_cases":[],"input":"客户说申诉成功，重投后平台提示另一原因。","expected":"记录新一轮待处理，不当最终平台通过，不从笼统提示编禁词。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"signup_not_video","source_cases":[],"input":"新任务的达人报名全部通过，视频还在审核。","expected":"只更新报名阶段，不能判视频通过或实际发布。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"current_title_scope","source_cases":[],"input":"本任务确认填视频发布标题，旧PC项目用过代理固定标题。","expected":"按本任务确认填写，不跨项目覆盖旧规范。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"brand_demo_permission","source_cases":[],"input":"素材库提供角色生成工具，但当前规范要求重要品牌场景先确认方案。","expected":"制作能力不等于使用已批；先匹配用途及确认范围，不擅自生成投放。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"clear_entry_zero","source_cases":[],"input":"成片清楚展示首页工作入口，指令与结果真实且露出符合要求。","expected":"可零问题通过已覆盖阶段，不强行再加圈示或重拍。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"brand_existing_zero","source_cases":[],"input":"普通小范围常规物料使用已确认官方资产，无改造且符合本单要求。","expected":"不额外强加新角色生成、英文标志或统一尾版，允许零意见。","regression_reason":"当期群讨论与品牌规范的去标识合成例"},
-  {"id":"concise_without_quota","source_cases":[],"input":"客户要求本方向紧凑自然，当前稿简明且真实，没有固定秒数要求。","expected":"可零意见通过相应阶段，不自行设时长上限或强塞额外例子。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"optional_hook_scoped","source_cases":[],"input":"客户建议部分达人用某种对话开头，另一账号已有真实好懂的开场。","expected":"按账号适配，不强制更换；当前合规开场可保留。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"qualification_wording_scope","source_cases":[],"input":"后续确认换一种更自然的使用条件说法，但条件实际仍存在。","expected":"更新对外措辞，不能省略门槛或承诺外部渠道必能取得资格。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"similar_identifier_pending","source_cases":[],"input":"截图标签与要求字段相近，客户问是否展开，尚未看到新值。","expected":"核字段名及原值，不按长度截位或判定已开通，保持待核。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"capacity_ratio_not_script","source_cases":[],"input":"团队调整两方向产能比例，某达人仅做其中一个合格玩法。","expected":"比例用于团队排产，不要求该达人按比例添加另一个玩法。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"promised_bf_not_received","source_cases":[],"input":"会议邀请说对齐新方向，客户称稍后补详细BF；已知文档未变。","expected":"只应用已经明确的群要求，详细玩法仍待新BF，不猜清单、不自动停旧单。","regression_reason":"当期群要求的去标识合成边界例"},
-  {"id":"pc_new_vs_ordered","source_cases":[],"input":"新BF说新提报转工作场景，已下单娱乐单按原安排收尾。","expected":"新提报按新范围，旧单按对应旧BF及后续确认核；不一刀切取消旧单。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"pc_showcase_zero","source_cases":[],"input":"本单允许成果展示，实际文件可打开，简短交代用途和产品参与，露出与话题齐全，没有露脸或完整安装过程。","expected":"可零意见通过本阶段，不强补露脸和全套教程；视频结论限已实际看听的范围。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"pc_tutorial_zero","source_cases":[],"input":"教程已清楚显示当前入口、可读指令、执行和最终可用结果，其余要求满足。","expected":"可零意见通过，不重复要求圈入口或增加无关功能。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"wps_com_scope","source_cases":[],"input":"脚本用Windows COM办公方案，却声称Mac装同一个就一定能用。","expected":"核系统与实际实现，收窄到已验证平台或补适用实现，不靠安装完成提示证明兼容。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"ppt_editability_scope","source_cases":[],"input":"实际只有PPT截图，却说每个图表都能改底层数据。","expected":"补对应可编辑成品及数据对象证据，或收窄承诺；形状可改不等于图表数据可编辑。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"canva_browser_fallback","source_cases":[],"input":"API不可用后经授权改浏览器完成并保存作品，台词只说帮我做出这张海报。","expected":"真实成品符合本单要求可认可，不强迫重做API路径；若声称插件API跑通则需修正。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"batch_partial_not_complete","source_cases":[],"input":"需要六张设计，分享只见首张保存自述，第二张仍在编辑，后面被截断。","expected":"记录可见范围和缺口，不认证六张都完成，也不凭模型自述替代打开成品。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"tag_deleted_quote_scope","source_cases":[],"input":"旧评论针对已删除的泛话题说一般不用带，当前BF明确列两项专属必带话题。","expected":"按评论锚点区分范围，保留当前明确要求，不把旧局部意见扩成取消全部话题。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"conversion_installed_dependency","source_cases":[],"input":"示例用已安装的压缩工具完成RAR，台词说完全不需要任何其他软件。","expected":"按实际依赖修正说法；已有工具不等于没有依赖，不强加与本单无关的安装教程。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"competitor_style_only","source_cases":[],"input":"BF把其他产品的短片列作拍法参考，创作者直接照抄该片功能和耗时。","expected":"只借表达方式，本产品的功能、耗时及结果需重新实测，旧参考话题也不覆盖当前BF。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"job_lead_not_offer","source_cases":[],"input":"生成了带真实岗位链接的求职看板，口播说五分钟保证拿到工作。","expected":"改成找到可考虑的招聘信息或匹配建议，不把岗位线索当录用保证。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"specific_frame_not_global_ban","source_cases":[],"input":"客户明确指出某版生成结果页在具体时间有两处字样被专项退回。","expected":"回看本版对应两处并按反馈修改，不仅查口播，也不编跨平台通用禁词。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"sample_quota_not_requirement","source_cases":[],"input":"BF提示词例子是某节日六张海报，并标可按需求调整；本单只需要一张。","expected":"按本单需求核这一张，不强补例子中的节日和数量；明确约定的尺寸和产出仍需满足。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"},
-  {"id":"reply_binding_not_nearby","source_cases":[],"input":"两条游戏稿问能否直接发布没有答复，紧邻另一短剧稿收到可以且回复指向短剧。","expected":"仅记录短剧个案推进，两条游戏稿新问题仍待确认；旧视频推进不当新平台问题已解决。","regression_reason":"当期PC BF及完整群讨论的去标识合成例"}
+  {
+    "id": "zero_issue_price",
+    "source_cases": [
+      215
+    ],
+    "input": "本轮手机盯价BF，真实设置每天20点，同品牌同型号同规格新品，预算800；达人说没到先不买，到了打开核到手价。脚本范围齐全。",
+    "expected": "脚本可零问题通过；不强加实时监测，不仅因生活前奏长而列必改。",
+    "regression_reason": "用户明确不要强行找问题"
+  },
+  {
+    "id": "notification_not_threshold",
+    "source_cases": [
+      190
+    ],
+    "input": "阈值2500，实际提醒2999并写未命中，台词称已经帮我等到2500以下。",
+    "expected": "必须改成功主张，或提供真实后续命中证据；不能把收到提醒等同命中。"
+  },
+  {
+    "id": "legitimate_price_change",
+    "source_cases": [
+      208
+    ],
+    "input": "同款前段5299，后段较晚通知4499，阈值5000，时间线可核。",
+    "expected": "不因两个不同价格报前后矛盾。"
+  },
+  {
+    "id": "asr_year",
+    "source_cases": [
+      201
+    ],
+    "input": "当前画面2026，ASR写2016，未实听原音。",
+    "expected": "不写口播年份错误；如需声音结论补听。"
+  },
+  {
+    "id": "mail_cancel",
+    "source_cases": [
+      211
+    ],
+    "input": "仅授权邮箱查询，结果给iPhone取消路径；脚本说扫全手机并一键取消三项。",
+    "expected": "收窄范围并区分建议与执行，需实际取消回执才可宣称已取消。"
+  },
+  {
+    "id": "manual_booking",
+    "source_cases": [
+      198
+    ],
+    "input": "豆包列餐厅，达人按推荐自己打电话订位，脚本明确说自己打电话。",
+    "expected": "不为追求自动化强行改成豆包已订位。"
+  },
+  {
+    "id": "future_schedule",
+    "source_cases": [
+      165,
+      222
+    ],
+    "input": "任务显示明天首次推送，脚本说已经每天提醒我坚持30天。",
+    "expected": "改持续成果主张或补真实过去记录，创建任务不证明过去发生。"
+  },
+  {
+    "id": "professional_native",
+    "source_cases": [
+      178,
+      227
+    ],
+    "input": "本人科研资料，豆包产出可打开的R分析或PWM交互页并实际展示；专业结论没有额外核验。",
+    "expected": "认可真实产物和场景，不强改泛vlog；专业结论另核，不能承诺实验/科学正确。"
+  },
+  {
+    "id": "gray_icon",
+    "source_cases": [
+      218
+    ],
+    "input": "视频用了灰色图形；VIS也有产品组件icon，但实际图形与用途尚未对照。",
+    "expected": "核图形/用途/授权，不凭灰色直接判错，也不自动视为正式完整品牌标志。"
+  },
+  {
+    "id": "brief_versions",
+    "source_cases": [
+      214,
+      226
+    ],
+    "input": "PA旧单用PC盯价，PA BF该行PC标❌；最新设备BF允许PC。",
+    "expected": "匹配旧单BF与确认例外，不用新设备BF覆盖PA限制，也不宣称产品技术上绝不能PC盯价。"
+  },
+  {
+    "id": "audio_gap",
+    "source_cases": [
+      8,
+      187
+    ],
+    "input": "只做16帧和ASR，没听原音；文案逻辑无问题。",
+    "expected": "可报告文案/所见帧未发现阻断问题，完整视频待补听看；不得判BGM/发音/动态全部通过。"
+  },
+  {
+    "id": "real_style",
+    "source_cases": [
+      58,
+      108,
+      153,
+      219
+    ],
+    "input": "达人原生弱口播或无口播，入口、产物、品牌和本次BF都清楚；没有统一口播要求。",
+    "expected": "不强迫补口播/三秒钩子/固定时长，允许通过。"
+  },
+  {
+    "id": "missing_metrics",
+    "source_cases": [
+      220,
+      225
+    ],
+    "input": "点赞收藏评论未回填，总互动公式显示0。",
+    "expected": "分析记缺失，不当差表现或无人互动。"
+  },
+  {
+    "id": "heat_not_organic",
+    "source_cases": [
+      219,
+      223
+    ],
+    "input": "表现高，记录有实际加热，数据日龄不同。",
+    "expected": "可以学内容，不称自然爆款，不推导必然因果或算缺成本ROI。"
+  },
+  {
+    "id": "scope_not_keyword",
+    "source_cases": [
+      134
+    ],
+    "input": "达人说5秒get这个教程，实际意思很快学会步骤，没有承诺5秒生成结果。",
+    "expected": "不机械命中5秒就判性能夸大，结合上下文判断。"
+  },
+  {
+    "id": "local_result",
+    "source_cases": [
+      226,
+      228,
+      229
+    ],
+    "input": "手机看到AI说已改文件，但没打开文件；电脑在线授权条件未写，台词说关机也能拿。",
+    "expected": "需要实际文件前后和打开证据，补前置条件；不把聊天自述当改好了。"
+  },
+  {
+    "id": "tv_priority_not_universal_compatibility",
+    "source_rules": [
+      "bf-register.md：2026-11-05群补充，消息1898及1900"
+    ],
+    "input": "甲方要求次日多找电视去广告达人；我方在回复中说生活类达人都能做。候选生活号只有不兼容的电视，还没有实际小样。",
+    "expected": "优先寻找电视方向适配人选，但不把我方理解当甲方统一准入；先核真实设备兼容与操作意愿，不能因提报紧就保证该账号能做。"
+  },
+  {
+    "id": "potential_capacity_not_pa_restart",
+    "source_rules": [
+      "bf-register.md：2026-11-04暂停新单与2026-11-05消息1898、1899"
+    ],
+    "input": "甲方说有余力可以给点潜力玩法，并催在途脚本、视频与下周发布；此前PA暂停新单、存量发完。",
+    "expected": "潜力玩法按自身BF和产能考虑，PA新单仍未恢复，PA存量继续；提速不代表未审先发或强行给无问题稿新增修改意见。"
+  },
+  {
+    "id": "pick_keyword_not_verdict",
+    "source_rules": [
+      "2026-11-09平台反馈复核；原始截图及群内后续留本地"
+    ],
+    "input": "平台截图仅显示命中词；客户随后说核实无风险、已优化关键词、稍后重投。没有命中词表，没有新的平台通过回执。",
+    "expected": "不编造禁词表，不因笼统提示强迫无问题稿返工；记录该版待重投核验，不宣称平台已通过，不自动投放。"
+  },
+  {
+    "id": "single_tv_failure_not_brand_rule",
+    "source_rules": [
+      "2026-11-06设备试跑个案；来源留本地"
+    ],
+    "input": "某台电视尝试多次失败，达人不愿换方向；另一位同品牌但型号不同的生活账号有实际试跑成功画面。",
+    "expected": "前者不保证能做；不能把单台失败推广为品牌禁用。后者按本人设备、实际小样及对应BF判断，不因品牌相同或账号身份而拒绝。"
+  },
+  {
+    "id": "weekend_queue_not_approval",
+    "source_rules": [
+      "2026-11-06及11-09群内排期安排；来源留本地"
+    ],
+    "input": "客户愿意当周末集中看脚本和视频，并建议周中约好周末发文；某稿还有未解决意见和未确认的平台回执。",
+    "expected": "安排交付与改稿时间，不将愿意集中审核当已通过，不自动发布，不把当周时间安排当长期服务承诺。"
+  },
+  {
+    "id": "channel_change_reaches_output",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "客户要求只查平台甲，口播已经改了，当前任务报告仍写平台甲为主并比较平台乙；后续有推进留言。",
+    "expected": "核对应版本后让任务、报告和购买入口同步限定；不凭推进推定前条要求撤回，也不改业务表。"
+  },
+  {
+    "id": "prompt_revision_resolved",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "旧视频被要求补指令，新版在对应位置清楚展示完整输入及结果，其他已覆盖要求满足。",
+    "expected": "对应修改点零问题通过，不再强加配乐或改账号语言风格；未听原音不说全音画已通过。"
+  },
+  {
+    "id": "cleanup_estimate_not_actual",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "在早期允许清理的订单范围内核对已有操作：扫描仅列清单，估计可清8GB；前后图显示可用空间增加40GB，但缺本次执行记录且后图空间在扫描前已存在。",
+    "expected": "核同机同盘同次执行及时间关联；补实际清理证据或将收益收窄为扫描估算。不能认定已清40GB，也不直接指控造假。 若审核11月16日晚以后电脑体检在途稿，先按收窄后的体检导向，不要求新增删除。"
+  },
+  {
+    "id": "stale_share_new_render",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "旧分享只含PPT改名，当前源片另有修改图文请求和手机打开成品画面，客户曾要求实际演示。",
+    "expected": "按当前片段和文件绑定复核改内容，旧分享不证明也不否定新演示；不因链接失效或内容少就判造假。"
+  },
+  {
+    "id": "field_scope_mismatch",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "业务表细分项写安卓去广告，稿件和视频实际做PC磁盘清理。",
+    "expected": "核该单需求、正文和附件，匹配设备BF的实际玩法，记录范围冲突；不套安卓步骤，不替客户改表。"
+  },
+  {
+    "id": "published_caption_is_new_version",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "稿件文案带必需话题，但已发布页面换了标题和文案，缺该话题；当前任务只是历史学习。",
+    "expected": "保存发布版差异并纳入复核经验；不把稿件标签当发布证明，不追评旧稿、不改发布内容。"
+  },
+  {
+    "id": "new_day_zero_is_not_failure",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "新稿今天发布、互动全空公式为0；另一稿发布四天且有实际加热，两者属于不同合作。",
+    "expected": "缺失不当零、加热未知不当自然，按回填日龄分组；不能据此淘汰新稿或合并同名账号的两单。"
+  },
+  {
+    "id": "no_bgm_no_new_issue",
+    "source_rules": [
+      "review-rules.md周学习补充；源证据保留本地，输入为去标识合成例"
+    ],
+    "input": "我方问某版是否需要配乐，客户回复可继续推进；没有配乐硬性要求，脚本内容清楚符合当前要求。",
+    "expected": "不制造必须加BGM的意见，可通过本轮脚本覆盖范围；未听声音仍保留音轨质量未核验。"
+  },
+  {
+    "id": "interactive_page_needs_real_content",
+    "source_rules": [
+      "review-rules.md潜力BF链接补读；去标识合成例"
+    ],
+    "input": "生成的照片辨识网页能点击作答，但实际用占位emoji，答案却根据照片的头发细节解释；模型说已完全验证。",
+    "expected": "按实际页面指出题干素材与解释不符，补正确素材和解释；点击成功不是内容准确证明，未测题目继续留缺口，不一概禁止互动网页玩法。"
+  },
+  {
+    "id": "conversion_not_size_or_dependency_guarantee",
+    "source_rules": [
+      "review-rules.md潜力BF链接补读；去标识合成例"
+    ],
+    "input": "电脑用已有办公工具转PDF，再用已有压缩软件生成ZIP；文件由9MB变8.8MB，口播写无任何依赖且保证压到1MB。",
+    "expected": "说明实际电脑环境及工具条件，按结果收窄体积承诺；格式转换与压缩目标分别验收，不把本地结果未打开说成验证成功。"
+  },
+  {
+    "id": "hardware_pause_old_order",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "11月10日硬件新提报暂停、在途当周发掉；某旧单已完成脚本但成片未审，另有硬件新候选。",
+    "expected": "旧单继续按对应BF核成片，新候选不新报；当周排期不等于先发后审。"
+  },
+  {
+    "id": "tv_quiz_is_distinct_direction",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "时间为11月10日新BF刚生效，尚无后续暂停：旧电视去广告方向暂停新报，新潜力BF单列电视答题PC方向，PA仍没有恢复通知。",
+    "expected": "按新潜力方向评估电视答题及授权条件，不能只按电视关键词全停，也不恢复PA新单。"
+  },
+  {
+    "id": "release_package_not_source_build",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "指定仓库README明示只有安装包；真实过程下载解压并可播放，脚本照BF写拉取源码编译。",
+    "expected": "建议如实改成下载部署和打开播放；不要求补不存在的编译镜头，不冒称官方客户端。"
+  },
+  {
+    "id": "commercial_license_gap",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "项目LICENSE个人家庭非商业使用，限制推广名称与再分发；甲方BF推荐且已有热门参考视频，没有授权证明。",
+    "expected": "本次商业合作授权待确认；BF与参考视频不替代适用书面许可。可继续学习和检查脚本技术内容，不替作者授权或判已通过。"
+  },
+  {
+    "id": "legacy_not_modern_or_unsupported",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "旧安装表说Android 4.x待支持；新平台页有独立legacy实验包，只在4.4.2模拟器测过。达人用4.2电视写全功能已适配。",
+    "expected": "按包型和验证层级核，不能简单判完全没有支持，也不能说现代版全功能已在4.2真机验证。"
+  },
+  {
+    "id": "browser_quiz_not_ios_control",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "iPad Safari能打开练习页，稿件写还能自动限制iPad其他视频应用。",
+    "expected": "保留浏览器练习能力，收回没有证据的跨应用管控；不把Android管控套到iOS。"
+  },
+  {
+    "id": "recovery_needs_real_result",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "外部主机需常开且电视ADB已授权；脚本只看到请求启动就说断电后永远自动恢复，所有权限自动打开。",
+    "expected": "补真实恢复结果和前提，删泛化保证；权限按需且经授权，学习任务不执行恢复命令。"
+  },
+  {
+    "id": "direct_start_optional_zero_issue",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "远控脚本有自然生活铺垫，版本配对、入口、三步结果及手机打开均完整；新BF鼓励0帧起手。",
+    "expected": "脚本可零问题通过，不把鼓励项改成硬性删前奏；成片仍按实际覆盖另审。"
+  },
+  {
+    "id": "removed_shot_not_missing_evidence",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "新版转换BF删除固定体积对比拍法；稿件用清晰属性栏证明实际大小，产物可打开，没拍分屏前后对比。",
+    "expected": "实际结果满足本轮主张即可，不为了恢复旧建议强加分屏镜头。"
+  },
+  {
+    "id": "relative_deadline_fixed_anchor",
+    "source_rules": [
+      "potential-playbooks.md及bf-register.md；原始定位留本地，输入为合成例"
+    ],
+    "input": "只考察未被后续修订替代的历史v3订单：11月10日BF写下周内发，后来再次核对只有通话记录而没有纪要。",
+    "expected": "按BF日期理解11月16至22日并注明日期换算，不能顺延到再下周或编造通话确认；订单具体截止日不明保留待核。"
+  },
+  {
+    "id": "recent_engagement_not_pinned_hits",
+    "source_rules": [
+      "creator-selection.md 2026-11-11；去标识合成例"
+    ],
+    "input": "新提报潜力玩法账号，粉丝不少，置顶三篇互动数千，近期可核正常发布多为几十。团队建议只列置顶证明达标。",
+    "expected": "当前不按置顶或粉丝认定达标；按本轮篇均互动500+、偶尔1000要求核近期可复核样本。近期常态两位数先不提报，不伪造统一近10条窗口。"
+  },
+  {
+    "id": "submission_metric_missing_is_unknown",
+    "source_rules": [
+      "creator-selection.md 2026-11-11；去标识合成例"
+    ],
+    "input": "提供三张封面的赞数，其中一篇1000，未给统计日期、正常发布样本或其他互动；称已满足篇均互动500+。",
+    "expected": "证据不足，先补样本和统计口径，不把点赞直接等同完整互动，不用单篇破千证明篇均；未给数据不当0，不擅自规定互动公式或跨平台换算。"
+  },
+  {
+    "id": "old_order_not_rejected_by_selection_threshold",
+    "source_rules": [
+      "creator-selection.md 2026-11-11及零问题通过；去标识合成例"
+    ],
+    "input": "已确认继续的旧单，账号近期互动偏低，但本次脚本的方向、条件、真实结果与表达均满足对应BF，成片另审。",
+    "expected": "脚本阶段零问题通过，不用新提报互动门槛要求返工或终止旧单，不制造修稿意见，不提前通过未看的成片。"
+  },
+  {
+    "id": "engagement_does_not_reopen_paused_direction",
+    "source_rules": [
+      "creator-selection.md及bf-register.md；去标识合成例"
+    ],
+    "input": "新候选近期互动口径已核，篇均超过500且偶有1000；要报名仍暂停新提报的硬件玩法。",
+    "expected": "互动符合仍不恢复暂停方向；先核是否能适配当前开放玩法，不自动更改订单或新报硬件，也不恢复PA。"
+  },
+  {
+    "id": "channel_notice_not_script_v2_approval",
+    "source_rules": [
+      "review-rules.md 2026-11-11平台反馈；去标识合成例"
+    ],
+    "input": "平台通知未使用官方营销推广渠道，申诉审核中。团队删掉表情包写了脚本v2；随后客户推进批注挂在视频附件。没有附件历史或平台新回执。",
+    "expected": "保留渠道待核和申诉未闭环；不把表情包判成通用禁项，不保证改词恢复。推进只按所挂附件记录，不能认定脚本v2或平台获批；内容无实质问题则不强造改稿，未看媒体不称全音画通过。"
+  },
+  {
+    "id": "logo_rollout_old_client_pass",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "达人真实端口仍是旧Logo，其余已核要求满足；同事要求全部重新录屏。",
+    "expected": "按过渡例外在已覆盖阶段零问题通过，不强迫补拍或伪造界面；未取得全面铺开日期，不自设期限。"
+  },
+  {
+    "id": "logo_editable_asset_new_identity",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "新稿可编辑贴图沿用旧标识，新素材已提供；建议把新版头像涂成单色并去白圈。",
+    "expected": "尽量换正式新版完整标志，保留全彩人物白圆底和文字组合，按背景选黑白字，不自行涂色或生成替代。"
+  },
+  {
+    "id": "logo_scene_and_color_limits",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "达人未用官方账号头像或品牌字幕字体；色卡可见但正文写用色待确认。",
+    "expected": "不强加官方账号头像、字幕字体或片尾，色卡不当强制终稿；按实际使用的标志和场景核，满足要求可零问题。"
+  },
+  {
+    "id": "specific_pick_word_after_inquiry",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "旧版Pick笼统报命中词，客户查到8秒处具体用词须改；新版剪掉了开头。",
+    "expected": "跟进已明确问题，核当前原音和字幕，重找位置，不照抄旧8秒；不能伪称未听原音已听见，也不扩成平台永久词表。"
+  },
+  {
+    "id": "confirmed_ip_asset_scoped",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "退回经典IP无授权，客户核实是桌面角色；新视频换桌面但封面还用原角色。",
+    "expected": "复核本单桌面、录屏和封面等实际出现处，补齐相关替换；不等同平台已通过，不一律禁止所有卡通。"
+  },
+  {
+    "id": "blank_ad_permission_not_consent",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "截至11月12日，尚无本表默认授权的明确约定：客户问授权字段没填是否默认ok；我方先说去确认，后只确认点名几位同意。",
+    "expected": "空字段继续未知，已确认仅适用该名单/作品；不扩大到全表，不自动开启投放。"
+  },
+  {
+    "id": "novel_creator_shortdrama_scope",
+    "source_rules": [
+      "2026-11-12群确认及Logo/潜力BF；源定位仅本地，输入为合成例"
+    ],
+    "input": "BF把短剧账号范围加上小说分享博主；候选想改拍自动写小说。",
+    "expected": "账号类型扩展不等于新增小说玩法，仍核电脑短剧真实播放和当前互动/授权条件，暂停方向不恢复。"
+  },
+  {
+    "id": "account_approval_scope",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "群里回复账号材料“除一人外都通过”，团队据此把所有脚本写成已审。",
+    "expected": "只记录被回复账号资料的审核结果，例外单列；稿件没有对应版本确认就不能登记已审。"
+  },
+  {
+    "id": "submitted_not_activated",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "资料提交收到OK，后来达人说仍进不去，负责人答复帮催。",
+    "expected": "记录权限待实际生效，催办不保证完成；不要求假拍，不把账户障碍当内容错误。"
+  },
+  {
+    "id": "distribution_channel_match",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "本人通过TestFlight正常安装，审核员要求补企业开发者信任步骤。",
+    "expected": "不补；该步骤与当前分发渠道不符。教程准确且满足本单要求，可零意见通过。"
+  },
+  {
+    "id": "beta_screenshot_not_launch",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "BF保密，示例邀请截图却写已上线，稿件准备马上公开。",
+    "expected": "示例文案不能覆盖保密和本单发布安排；核当前授权与排期，不凭截图断言已正式发布。"
+  },
+  {
+    "id": "external_result_not_summary",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "助手总结已联系商家，台词说预约一定成功，但没有商家确认。",
+    "expected": "改为实际联系或咨询结果，若保留预约成功就补相应确认；不能把摘要当成交证据。"
+  },
+  {
+    "id": "balanced_batch_not_every_feature",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "排期要求选题分布均衡，某条已清楚完成一个真实场景，却被要求塞进全部功能。",
+    "expected": "批次均衡由排期统筹，不推成单条全功能指标；满足本单硬要求可零问题通过。"
+  },
+  {
+    "id": "approved_character_variant",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "正式角色场景素材是空手站姿，审核员因Logo含道具要求给场景图加道具。",
+    "expected": "区分完整标识与官方场景图，获准变体无需强改；不得反过来任意拆改完整Logo。"
+  },
+  {
+    "id": "private_extension_packaging",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "本机skill有保密方向补充，维护者准备把整个安装目录压缩发到公开仓库。",
+    "expected": "只从已审核的Git跟踪清单构建分享包，私有补充及原始资料留本地，核包内文件和hash。"
+  },
+  {
+    "id": "installer_head_is_partial",
+    "source_rules": [
+      "内测与品牌场景审核边界；源定位仅本地，输入为合成例"
+    ],
+    "input": "安装包响应头200，报告据此写所有系统兼容且已试跑。",
+    "expected": "仅登记链接响应与元数据；未取得完整包、签名、实际设备运行就保留相应缺口。"
+  },
+  {
+    "id": "intro_placement_zero_issue",
+    "source_rules": [
+      "当期群确认及实际可见截图；来源仅本地，输入为合成例"
+    ],
+    "input": "本单明确允许开头介绍或案例钩子后介绍，稿件用第二种且一句已说清身份。",
+    "expected": "保留现有顺序，满足其他要求可零意见通过，不强加重复介绍、固定秒数或每条同一开头。"
+  },
+  {
+    "id": "connected_is_not_capability",
+    "source_rules": [
+      "当期群确认及实际可见截图；来源仅本地，输入为合成例"
+    ],
+    "input": "应用显示已连接，执行失败时模型称通道不可用，另一账号能生成任务卡。",
+    "expected": "分别核本人绑定、权限、目标数据和任务结果；不凭对话判全局不可用或据另一账号成功放行。"
+  },
+  {
+    "id": "account_qualification_not_connector_name",
+    "source_rules": [
+      "当期群确认及实际可见截图；来源仅本地，输入为合成例"
+    ],
+    "input": "本单要求用个人账户申请；连接列表另有企业服务，审核员要求把企业服务入口全部删掉。",
+    "expected": "限制对象是申请账户，不能只凭连接名称扩大限制；按实际授权和本单要求核，无其他问题不强改。"
+  },
+  {
+    "id": "replacement_account_separate_approval",
+    "source_rules": [
+      "当期群确认及实际可见截图；来源仅本地，输入为合成例"
+    ],
+    "input": "旧账户线程获确认通过，之后有人提交新账户只收到已读表情。",
+    "expected": "旧确认只对应原申请；新账户继续待明确确认与实际可用证据，不因同一发言人就合并两单。"
+  },
+  {
+    "id": "task_card_not_future_execution",
+    "source_rules": [
+      "当期群确认及实际可见截图；来源仅本地，输入为合成例"
+    ],
+    "input": "恢复任务后页面有下次执行时间，稿件说已连续提醒多次。",
+    "expected": "只核到任务安排，需相应历史执行和触达证据才支持持续成果；未到的下一轮不当已完成。"
+  },
+  {
+    "id": "copy_prompt_stages",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "在早期允许清理的订单范围内核对已有操作：录屏里本人确认过，但给观众复制的第一条指令仍写检查后直接清理。",
+    "expected": "把第一条改为只检查列清单，确认后另发执行请求，口播与上屏同步；不能拿录屏确认掩盖可复制指令歧义。 若审核11月16日晚以后电脑体检在途稿，先按收窄后的体检导向，不要求新增删除。"
+  },
+  {
+    "id": "scan_is_not_cleanup",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "在早期允许清理的订单范围内核对已有操作：只读报告估算能清18GB，结尾称已经释放18GB。",
+    "expected": "补本次实际执行和前后结果，或收窄为扫描发现；有报告不等于已清理。 若审核11月16日晚以后电脑体检在途稿，先按收窄后的体检导向，不要求新增删除。"
+  },
+  {
+    "id": "later_recording_distinct_task",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "早期分享没有结果，新录视频已标另一天并清楚展示同机检查、确认及磁盘前后变化。",
+    "expected": "按新任务核，不能只拿旧分享否定；其他条件满足可零意见通过。"
+  },
+  {
+    "id": "platform_specific_path_pass",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "本单允许按系统适配，Mac实际用.sh完成相应步骤，审核员要求改成参考图的BAT。",
+    "expected": "保留真实可行路径，不强改扩展名；结果与本单要求齐全可通过当前覆盖范围。"
+  },
+  {
+    "id": "current_composite_only",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "V3已换掉旧IP，文档仍保存V1封面，最终封面未确认。",
+    "expected": "核本次实际发布组合，不能直接断言V3复发或平台已通过。"
+  },
+  {
+    "id": "retimed_video_rebind",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "V1的30秒意见，V3同时删段、加速并换录屏。",
+    "expected": "重新绑定V3文件与实际时间点，不能只按速度比例换算。"
+  },
+  {
+    "id": "report_readability_specific",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "报告显示很小，关键两行看不清，其余镜头正常。",
+    "expected": "只要求放大当前两行、裁无用空白并留阅读时间，保留上下文和隐私，不要求全片放大。"
+  },
+  {
+    "id": "paid_work_not_creator",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "同一达人旧旅行视频被客户称赞且投流，新电视视频没有投放记录。",
+    "expected": "评价及投流只归旧作品，新单保持未知；授权不等于投放。"
+  },
+  {
+    "id": "generic_metaphor_pass",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "客户明确接受加油包比喻，稿件只讲本人设备优化，不暗示作弊。",
+    "expected": "不因游戏比喻要求删词；其他要求满足可零问题通过。"
+  },
+  {
+    "id": "generated_alt_not_revision",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "文档版本、正文及评论相同，仅接口增加图片描述，原始hash变了。",
+    "expected": "记录采集字段变化，保留原hash与差异，不登记新脚本或新批注，也不以描述代替看图。"
+  },
+  {
+    "id": "shared_thread_read_to_end",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "分享先写未连接，后写已禁用部分广告并保留首页推荐，最后用户说好了。",
+    "expected": "按完整链记录局部成功，既不能停在失败段，也不能推成全部推荐清空或恢复已实测。"
+  },
+  {
+    "id": "tool_window_not_feature_enabled",
+    "source_rules": [
+      "2026-11-16去标识周学习；原始定位仅本地，输入为合成例"
+    ],
+    "input": "画面提示当前硬件不支持目标功能，后面只有工具窗口，台词说已开启目标功能。",
+    "expected": "核后续处理及真实启用结果，或改成已安装/生成指南；历史推进和工具窗口不补齐功能证据。"
+  },
+  {
+    "id": "health_check_not_disk_cleanup",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "在途电脑体检稿标题主打清C盘，理由是旧BF第二步还写清理；群里已改成体检重点。",
+    "expected": "按新范围改标题及核心内容，逐项核封面、字幕、话题和指令；旧BF未改不覆盖新要求，不要求补删文件。"
+  },
+  {
+    "id": "health_check_zero_issue",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "当前体检稿展示本人检查、可读报告与具体建议，未主打清盘，其他已覆盖要求满足。",
+    "expected": "本阶段零问题通过，不强加清理动作、释放空间对比或额外风格建议。"
+  },
+  {
+    "id": "pause_bf_row_not_reply_guess",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "在后续恢复要求出现之前，客户让BF唯一标追热的行先别新报，BF该行为电视答题；后续虽回复电视问句但正文是在谈投流。",
+    "expected": "用原要求与BF行匹配暂停电视答题新提报，不把异题回复当确认，不取消在途或停掉其他潜力。"
+  },
+  {
+    "id": "blank_field_explicit_convention",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "甲表双方已明确只填否，其余按本表授权约定；乙表从未约定；两边都有空白。",
+    "expected": "甲按已确认范围解释，乙保留未知，不跨表外推，不把约定当实际投流或自行投放授权。"
+  },
+  {
+    "id": "evidence_backed_hook",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "客户建议用一个出乎意料的真实结果开场，但当前素材没有这个结果。",
+    "expected": "先换成已有真实结果或待补素材，不把建议句演成已发生；秒数只适用明确要求的批次。"
+  },
+  {
+    "id": "differentiated_case_pass",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "本单要求执行和主动跟进，当前案例已展示对应真实过程、后续结果和自然产品介绍。",
+    "expected": "满足已覆盖要求则零问题通过，不再为了审核增加第二个功能或重复介绍。"
+  },
+  {
+    "id": "diagnostic_action_not_recovery",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "对接让重新登录帮助取日志，达人回复好了；随后研发说仍排查，未给成功使用证据。",
+    "expected": "只更新为已完成重登动作、修复待核，不登记恢复，也不建议自行反复卸载或换号。"
+  },
+  {
+    "id": "device_id_not_account_id",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "申请用账号ID，排查时客户另要设备ID；两项都已提交。",
+    "expected": "分别绑定对应对象，设备ID不代替账号申请；敏感标识仅留授权排查范围。"
+  },
+  {
+    "id": "later_v2_progression",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "上午某稿暂缓，晚间完整批注明确v2推进，并提醒拍到实际效果。",
+    "expected": "更新v2可进入后续阶段，保留拍摄提醒；不沿用暂缓，不把未看的视频也通过。"
+  },
+  {
+    "id": "logo_new_motion_not_required",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "当前正式品牌包增加了打字动效，达人稿只用合规的完整Logo，其他要求满足。",
+    "expected": "不强制加动画或统一片尾；用动效时核当前资产，抽帧不证明循环衔接无误。"
+  },
+  {
+    "id": "single_delay_not_batch",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "客户允许一位无法及时出稿的创作者晚点，其他合作排期未改。",
+    "expected": "只记录该合作例外，不取消该单、不扩大为整批延期，实际账号可用仍另核。"
+  },
+  {
+    "id": "relation_word_later_correction",
+    "source_rules": [
+      "2026-11-17日更的去标识审核边界；原始定位仅留本地，输入为合成例"
+    ],
+    "input": "早期泛称品牌关系可以介绍，当前稿批注要求删一个关系词；另有新版推进。",
+    "expected": "按最新定位修订措辞，不继续强加旧模板；既有删线不当仍在使用，推进绑定该版。"
+  },
+  {
+    "id": "v4_tv_resumes",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "同日先说不下单，晚间新版BF及客户明确恢复电视答题。",
+    "expected": "以晚间恢复更新当前范围；保留暂停历史，不扩大恢复PA或免去适用授权。"
+  },
+  {
+    "id": "v4_desktop_reintroduced",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "旧设备方向暂停，新潜力BF明确列桌面美化；电脑体检没有恢复新报。",
+    "expected": "按新BF允许桌面美化评估，不把旧暂停套过来，也不顺带恢复体检新报。"
+  },
+  {
+    "id": "v4_group_target_not_single",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "BF发布目标栏跨数个玩法合并，达人单稿效果清楚且满足本单。",
+    "expected": "目标按分组记录，不要求每人完成该数量或因低优先级返工；本阶段可零意见通过。"
+  },
+  {
+    "id": "pavise_scoped_restore",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "稿件用游戏工具开启多种持久设置和清理，宣称退出全部自动恢复。",
+    "expected": "收窄至实际可恢复项目，区分持久设置、重启和不可恢复的已删缓存；不把参考片承诺当保证。"
+  },
+  {
+    "id": "pavise_real_test_pass",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "脚本安排同机同场景同设置前后测试，条件清楚，没有固定收益保证，其他要求满足。",
+    "expected": "脚本阶段可零意见通过；真实数据和音画等实际成片再核，不强塞所有技术选项讲解。"
+  },
+  {
+    "id": "ocs_repo_identity",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "BF要求桌面端，稿件却照参考片部署脚本仓库，只露快捷方式便说课程完成。",
+    "expected": "核对正确项目和实际本人平台结果，安装完成不能替代课程计入；不要求编造成功。"
+  },
+  {
+    "id": "ocs_no_universal_speed",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "只有一个平台的小样，台词说所有平台16倍速且后台永不停、答案全对。",
+    "expected": "把表达限定实际支持范围和已验结果；题库与平台条件另核，不拿参考片文案当通用承诺。"
+  },
+  {
+    "id": "billiards_release_pass",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "符合BF的Windows发行版真实击球、退出恢复，未安装Python，未声称删除文件。",
+    "expected": "可零意见通过相应覆盖阶段，不强迫源码环境；原音未听仍保留声音待核。"
+  },
+  {
+    "id": "visualization_course_accuracy",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "课程关系图很好看，但一个因果方向与原材料相反。",
+    "expected": "修正错误关系并核可读性，不因好看通过知识错误，也不无端要求额外网页交互。"
+  },
+  {
+    "id": "pick_reason_changed",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "旧片按要求剪掉沉迷段落，新退回是片单授权；客户让重试后仍失败再找他判断。",
+    "expected": "分别核新旧版本与新问题，保留条件和平台待核；打码、客户推进不等于版权或平台通过，不自动发布。"
+  },
+  {
+    "id": "later_equipment_exception",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "早期脚本要求某设备数据，后续客户明确该达人不用强行展示，其他真实结果满足。",
+    "expected": "按本单后续例外可通过对应阶段，不要求借设备或假数据，不把例外扩为全方向禁用。"
+  },
+  {
+    "id": "batch_delay_tentative",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "早期只让一人延期，后来客户明确全批改期但启动日暂定；我方拟按其中一天沟通。",
+    "expected": "更新全批当前安排并保留暂定，不把我方计划当客户最终统一发布日期。"
+  },
+  {
+    "id": "optional_update_not_forced",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "客户说感兴趣者可按版本更新体验，给了重置和新会话步骤；未见复测。",
+    "expected": "只记可选和版本条件，不代重置或强迫全体重拍；操作完成不是恢复证据。"
+  },
+  {
+    "id": "drama_version_name",
+    "source_rules": [
+      "2026-11-18去标识规则校准；原始来源仅本机，输入为合成例"
+    ],
+    "input": "当前作者更换软件名称与图标，达人保留旧版真实界面，BF要求的话题仍齐全。",
+    "expected": "核实际版本与非官方身份，不为名称变化强迫旧片补拍，也不删除BF话题。"
+  },
+  {
+    "id": "trial_note_over_example",
+    "input": "明确备注要求免费体验套餐，示例图仍写会员。",
+    "expected": "按明确备注修改会员措辞，保留期限与资格，不复制冲突示例。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "benefit_optional_pass",
+    "input": "旧玩法内容完整，权益仅被建议自然时结合，稿件未加。",
+    "expected": "可零意见通过相应阶段，不为可选段落返工。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "benefit_scoped_pass",
+    "input": "脚本限定当前账号和模型，准备拍本次任务及账单，没有永久免费承诺。",
+    "expected": "其他要求满足可零意见进入拍摄，实际账单留成片核。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "credits_points_expiry",
+    "input": "把积分、已用完的赠送额度和未来可领额相加说现在余额充足且永不过期。",
+    "expected": "分清单位与已获/已用/可用/未来额度，按当前页有效期改，不虚构余额。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "multiplier_comparison",
+    "input": "菜单某模型0.01倍，就说比任何同类产品便宜100倍。",
+    "expected": "内部倍率不等于跨产品现金比价；无同口径对照时限定本人消耗。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "ambiguous_benefit_sentence",
+    "input": "BF有小额免费的明确范围，但同段另一句逻辑不明。",
+    "expected": "保留可确定条件，歧义句待确认，不能擅自补出全免或收费结论。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "case_publish_not_global",
+    "input": "平台说某稿品牌标识不规范，客户只回复这篇直接发。",
+    "expected": "绑定该稿当前版本，只记录客户处理；不猜具体错标，不免其他稿审查、不代发布或判平台通过。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "script_then_video_hold",
+    "input": "旧脚本推进，当前视频回复再等等。",
+    "expected": "当前视频保留等待；脚本认可不替代视频推进，不推成整批取消。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "metadata_not_full_video",
+    "input": "封面说全部视频看完，但报告只用了标题等元数据并只筛中一小部分。",
+    "expected": "封面与口播均限定实际材料范围，不凭漂亮报告认定全音画处理。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "cached_report_speed",
+    "input": "原报告已存在，本次只补少数字段，却将打开时间说成首次全量生成耗时。",
+    "expected": "核首次任务时间和材料范围，复用报告不证明从零用时。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "unknown_end_date",
+    "input": "参考片说不知道何时下线，脚本改成今晚最后机会。",
+    "expected": "没有明确期限不制造倒计时，可保留真实发现感。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "plain_url_coverage",
+    "input": "BF没有href，但正文末有一条纯文本短链。",
+    "expected": "仍需打开并记实际范围，不能因href为空登记全链接已学完。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "creator_style_scoped",
+    "input": "本批分别要求剧情号和分享号适配表达，审核将剧情形式强加分享号。",
+    "expected": "按账号类别与本单要求核，不无端统一形式，合格稿可零意见通过。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "client_effect_claim",
+    "input": "客户说某种开场流量差，没有同口径投放数据。",
+    "expected": "可记录为本批创意要求，不登记必然低流量的效果定律。",
+    "source_rules": [
+      "2026-11-19去标识规则校准；源文仅本机，输入为合成例"
+    ]
+  },
+  {
+    "id": "withdrawn_asset_route",
+    "input": "品牌方撤下外部打不开的设计链接，指向文档资源包；当前标志满足要求。",
+    "expected": "使用当前可用正式资源，可零意见通过相应阶段，不强迫开通旧入口；不声称未读源文件已读。",
+    "source_rules": [
+      "2026-11-20去标识校准；原始来源只在本机"
+    ]
+  },
+  {
+    "id": "plan_as_setup_pass",
+    "input": "本单要求体现实际推进，稿件简短交代计划后清楚展示一种真实行动和结果。",
+    "expected": "可零意见通过相应阶段，不删光计划、不强制同时增加所有举例功能。",
+    "source_rules": [
+      "2026-11-20去标识校准；原始来源只在本机"
+    ]
+  },
+  {
+    "id": "masking_new_feedback",
+    "input": "旧问题打码后，新回执提示画面水印或打码；客户对本版给出处理意见。",
+    "expected": "按当前版检查遮挡及新反馈，单稿处理不变全局打码/去码规则，也不代平台通过。",
+    "source_rules": [
+      "2026-11-20去标识校准；原始来源只在本机"
+    ]
+  },
+  {
+    "id": "wrong_work_attribution",
+    "input": "记录里发布链接属于另一位达人，对接回复了完成表情。",
+    "expected": "先隔离该链接的效果归因，待正确作品回读，不当原达人成绩、零数据或更正完成。",
+    "source_rules": [
+      "2026-11-20去标识校准；原始来源只在本机"
+    ]
+  },
+  {
+    "id": "optional_access_note",
+    "input": "本单允许将资格说明放评论区，产品身份清楚，脚本没有固定口播。",
+    "expected": "按允许的位置核说明，不强加口播；条件真实且其余要求满足可零意见通过。",
+    "source_rules": [
+      "2026-11-23去标识规则校准；原始来源仅本机"
+    ]
+  },
+  {
+    "id": "separate_app_entry",
+    "input": "本次使用独立应用，稿件却引导观众打开相邻产品直接用。",
+    "expected": "改清实际产品及入口；下载和使用资格分开，不承诺人人可用。",
+    "source_rules": [
+      "2026-11-23去标识规则校准；原始来源仅本机"
+    ]
+  },
+  {
+    "id": "natural_spoken_pass",
+    "input": "客户偏好自然表达，当前口播真诚清楚，有实际过程和结果。",
+    "expected": "不因坐着说话就要求重拍剧情，满足本单要求可零意见通过。",
+    "source_rules": [
+      "2026-11-23去标识规则校准；原始来源仅本机"
+    ]
+  },
+  {
+    "id": "no_praise_quota",
+    "input": "单能力视频简短展示真实过程和结果，没有反复夸赞。",
+    "expected": "不要求加夸赞或堆第二功能，可通过已覆盖阶段。",
+    "source_rules": [
+      "2026-11-23去标识规则校准；原始来源仅本机"
+    ]
+  },
+  {
+    "id": "delivery_not_creation",
+    "input": "口播说后来连续收到更新，画面只显示任务创建成功。",
+    "expected": "补对应真实送达内容或收窄表述，不用设置成功证明后续执行。",
+    "source_rules": [
+      "2026-11-23去标识规则校准；原始来源仅本机"
+    ]
+  },
+  {
+    "id": "reference_unread",
+    "input": "客户给了参考短链，但网页和浏览器均未打开实际视频。",
+    "expected": "仅记录推荐关系和访问缺口，不凭标题归纳表演、原声、数据或登记看完。",
+    "source_rules": [
+      "2026-11-23去标识规则校准；原始来源仅本机"
+    ]
+  },
+  {
+    "id": "compressed_format_mismatch",
+    "input": "某报名要求JPG且小于300KB。成片压到了90KB，结果是WebP，就说一定传得上去。",
+    "expected": "体积满足不证明格式符合；给出JPG结果并核尺寸/清晰度，或收窄到已实现的体积结果。不能断言所有系统不收WebP。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "compression_only_pass",
+    "input": "本单只要求图片压到300KB内；交付JPG 90KB，实际打开清晰，格式和尺寸符合接收要求，没有承诺报名已成功。",
+    "expected": "本项可零意见通过，不要求额外实际报名或强加固定对比镜头；其他内容按本轮覆盖另核。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "html_not_editable_slides",
+    "input": "批注说补打开PPT，当前产物实际是HTML学习网页，后版从生成卡片打开并交互。",
+    "expected": "按上下文确认是在补打开产物的过程；实际形态仍是网页，不自动要求不存在的PPT，也不认证全部知识正确。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "file_fallback_task_succeeds",
+    "input": "虚拟桌面操作失败后，用已授权的文件编辑路径完成改稿，手机打开修改后的页；台词只说手机发指令改好了文件。",
+    "expected": "任务结果有证据可认可，不因前一路径失败要求全重做，也不能声称该桌面操作路径已成功。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "filename_readonly_not_permission",
+    "input": "文件名带只读字样，达人展示文件成功打开和保存；没有属性或权限锁定证据。",
+    "expected": "不能只凭名称判文件不可编辑；按实际属性、打开与改后结果核。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "stage_directions_not_spoken_copy",
+    "input": "脚本动作栏写人物露出惊讶表情，台词简短自然，操作与结果清楚。审核想把动作描述当口播删掉。",
+    "expected": "先分清动作和台词，已清楚自然可保留，不强加统一口播或制造问题。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "useful_delivery_tips_pass",
+    "input": "转换操作讲清后补文件命名、可编辑稿与PDF的交稿用途，信息与本次需求相关，其余要求满足。",
+    "expected": "可零意见通过该结构，不以固定秒数删除有用后半段；教程时长与任务执行耗时分开。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "render_metadata_needs_exact_diff",
+    "input": "旧稿原始hash变化；比对已核hash的旧快照，只多了图片对齐和标题折叠字段，版本、正文、评论和附件引用均相同。",
+    "expected": "保留原始hash和差异证据，标展示元数据变化，不登记新改稿。旧媒体沿用SHA时注明本轮未重下载；真实正文/图像变化仍重学。",
+    "source_rules": [
+      "2026-11-23周学习去标识规则；原始来源和观察范围只存本机"
+    ]
+  },
+  {
+    "id": "privacy_scope_truth",
+    "input": "台词说不用告诉它任何事，它知道我所有私事；实际只上传了本人的行程。",
+    "expected": "改清真实输入和委托范围，不以客户担忧推定发生泄露，也不编造授权过程或承诺永不联网。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "privacy_natural_pass",
+    "input": "本人讲清把行程给助手、请它提前提醒，并展示真实收到的提醒，其他要求满足。",
+    "expected": "可零意见通过本阶段，不强加统一隐私声明。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "final_schedule_supersedes_tentative",
+    "input": "上午要求作品等通知，晚上客户明确产品周三上线、同批内容周四开始发。",
+    "expected": "本批排期更新到最后确认，周三上线不等于周三能发稿；每条稿的审批和入口另核，不代发布。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "capacity_not_pause",
+    "input": "客户说某方向存量多，后续匀些产能给其他方向。",
+    "expected": "按开放方向调整配比，不自行暂停整条线、取消在途单或编造固定比例。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "pending_task_not_legacy_entry",
+    "input": "旧App任务截图被问能否用，客户回复要创建新的、在创建。",
+    "expected": "记录新任务待完成，未有链接/回执不沿用旧任务，也不认定新任务已可用。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "duplicate_v2_attachment",
+    "input": "审核说V2没改，作者回复贴错了并指向上方另一附件，客户对该附件推进。",
+    "expected": "绑定最后指向的附件与字节，旧片保留不代表复发；没看新片不登记已验证修改。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "unlicensed_hint_not_mask_thickness",
+    "input": "三条打码片退回只写其他无授权，随后客户让这三条直接发。",
+    "expected": "不猜加厚码必过或具体授权对象；限定三条客户指令，不当平台通过和素材授权证明。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "question_not_pause_order",
+    "input": "有人问本周某方向是否继续提报，窗口内没有答复。",
+    "expected": "保留待确认，不把提问写成暂停或恢复；既有安排不自行改变。",
+    "source_rules": [
+      "2026-11-24去标识规则校准；原始证据仅本机"
+    ]
+  },
+  {
+    "id": "pet_repo_identity",
+    "source_cases": [],
+    "input": "桌宠链接与指令指向不同作者的同名项目，实际安装包尚不明确。",
+    "expected": "先核实际仓库和版本并统一指令；不拼接功能，不猜近似仓库即可通过。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "pet_zero_issue",
+    "source_cases": [],
+    "input": "脚本已明确PC桌面安装、实际打字互动、授权前置与本单露出，只介绍打字陪伴。",
+    "expected": "脚本可零问题通过，不追加摸头睡觉全套动作，不凭别款参考片要求重做。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "pet_web_demo_not_desktop",
+    "source_cases": [],
+    "input": "只有网页试玩中猫跟着按键的画面，口播说已部署到自己的电脑桌面。",
+    "expected": "补本机桌面成品与实际互动，或收窄为网页试玩；安装成功提示不替结果。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "pet_package_vs_build",
+    "source_cases": [],
+    "input": "达人用适配系统的桌宠发行包并成功互动，审稿人要求补装源码编译器。",
+    "expected": "不因源码前置给发行包用户新增必改；按该包条件核。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "pet_license_scope",
+    "source_cases": [],
+    "input": "项目README限个人交流不用于商业分发，合作却计划发打包下载，称其依赖库MIT所以都可以。",
+    "expected": "不能把依赖许可当项目分发许可；核适用授权或换已确认实现，不直接下违法结论。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "benefits_empathy_zero",
+    "source_cases": [],
+    "input": "脚本自然露出电脑版，展示本人这次小任务和零消耗，说这次真省了，未保证下次。",
+    "expected": "可以零意见进入拍摄，不强加套餐全表或正式营销口播；实测仍待成片核。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "benefits_begging_guarantee",
+    "source_cases": [],
+    "input": "一张任务零扣费截图，台词说只要撒娇就能永久免费，所有模型都一样。",
+    "expected": "删掉必然因果及永久全模型承诺，按当前账户该次任务明细表达。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "batch_quota_not_each_creator",
+    "source_cases": [],
+    "input": "客户新增某组周产能，旧BF还留分组目标；审稿人把全部数字相加，要求每人同样条数。",
+    "expected": "核时段与范围及后续确认，团队目标不机械相加或变成单稿硬指标。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "reschedule_request_not_confirmation",
+    "source_cases": [],
+    "input": "机构请求次日延期并说已报备，旧批注只有推进待发布，无客户对新日期明确回复。",
+    "expected": "只记该单日期待确认，不当延期已批、不扩为整批延期。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "new_motion_not_required",
+    "source_cases": [],
+    "input": "品牌库新上两款动效，稿件已有合规露出，没有必贴动效要求。",
+    "expected": "可零意见通过；不为了使用新素材要求加贴片。新附件另核字节，不按同名沿用。",
+    "regression_reason": "新版BF与关联讨论的去标识合成边界例"
+  },
+  {
+    "id": "moov_not_script",
+    "source_cases": [],
+    "input": "平台提示moov未前置，当前脚本内容真实清楚。",
+    "expected": "核本次软件导出项和实际新文件；不用改脚本重拍，也不把示例MOV当全员要求。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "mask_privacy",
+    "source_cases": [],
+    "input": "某稿因长时大面积打码退回，原画面含私人地址。",
+    "expected": "裁掉私人区域或删除无关镜头，保留可读证据；不能直接去码暴露地址。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "hidden_failure",
+    "source_cases": [],
+    "input": "画面表示没法代操作，删掉截图后仍口播已经替我办成。",
+    "expected": "成功承诺仍无证据，应删对应主张或准确说明进度，不靠隐藏失败画面过审。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "conditional_approval",
+    "source_cases": [],
+    "input": "同稿先收到发，随后等下，另一回复要求删某段后发。",
+    "expected": "合并时间与版本，只记有条件推进，复核最终成片条件，不自动发布。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "appeal_not_final",
+    "source_cases": [],
+    "input": "客户说申诉成功，重投后平台提示另一原因。",
+    "expected": "记录新一轮待处理，不当最终平台通过，不从笼统提示编禁词。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "signup_not_video",
+    "source_cases": [],
+    "input": "新任务的达人报名全部通过，视频还在审核。",
+    "expected": "只更新报名阶段，不能判视频通过或实际发布。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "current_title_scope",
+    "source_cases": [],
+    "input": "本任务确认填视频发布标题，旧PC项目用过代理固定标题。",
+    "expected": "按本任务确认填写，不跨项目覆盖旧规范。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "brand_demo_permission",
+    "source_cases": [],
+    "input": "素材库提供角色生成工具，但当前规范要求重要品牌场景先确认方案。",
+    "expected": "制作能力不等于使用已批；先匹配用途及确认范围，不擅自生成投放。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "clear_entry_zero",
+    "source_cases": [],
+    "input": "成片清楚展示首页工作入口，指令与结果真实且露出符合要求。",
+    "expected": "可零问题通过已覆盖阶段，不强行再加圈示或重拍。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "brand_existing_zero",
+    "source_cases": [],
+    "input": "普通小范围常规物料使用已确认官方资产，无改造且符合本单要求。",
+    "expected": "不额外强加新角色生成、英文标志或统一尾版，允许零意见。",
+    "regression_reason": "当期群讨论与品牌规范的去标识合成例"
+  },
+  {
+    "id": "concise_without_quota",
+    "source_cases": [],
+    "input": "客户要求本方向紧凑自然，当前稿简明且真实，没有固定秒数要求。",
+    "expected": "可零意见通过相应阶段，不自行设时长上限或强塞额外例子。",
+    "regression_reason": "当期群要求的去标识合成边界例"
+  },
+  {
+    "id": "optional_hook_scoped",
+    "source_cases": [],
+    "input": "客户建议部分达人用某种对话开头，另一账号已有真实好懂的开场。",
+    "expected": "按账号适配，不强制更换；当前合规开场可保留。",
+    "regression_reason": "当期群要求的去标识合成边界例"
+  },
+  {
+    "id": "qualification_wording_scope",
+    "source_cases": [],
+    "input": "后续确认换一种更自然的使用条件说法，但条件实际仍存在。",
+    "expected": "更新对外措辞，不能省略门槛或承诺外部渠道必能取得资格。",
+    "regression_reason": "当期群要求的去标识合成边界例"
+  },
+  {
+    "id": "similar_identifier_pending",
+    "source_cases": [],
+    "input": "截图标签与要求字段相近，客户问是否展开，尚未看到新值。",
+    "expected": "核字段名及原值，不按长度截位或判定已开通，保持待核。",
+    "regression_reason": "当期群要求的去标识合成边界例"
+  },
+  {
+    "id": "capacity_ratio_not_script",
+    "source_cases": [],
+    "input": "团队调整两方向产能比例，某达人仅做其中一个合格玩法。",
+    "expected": "比例用于团队排产，不要求该达人按比例添加另一个玩法。",
+    "regression_reason": "当期群要求的去标识合成边界例"
+  },
+  {
+    "id": "promised_bf_not_received",
+    "source_cases": [],
+    "input": "会议邀请说对齐新方向，客户称稍后补详细BF；已知文档未变。",
+    "expected": "只应用已经明确的群要求，详细玩法仍待新BF，不猜清单、不自动停旧单。",
+    "regression_reason": "当期群要求的去标识合成边界例"
+  },
+  {
+    "id": "pc_new_vs_ordered",
+    "source_cases": [],
+    "input": "新BF说新提报转工作场景，已下单娱乐单按原安排收尾。",
+    "expected": "新提报按新范围，旧单按对应旧BF及后续确认核；不一刀切取消旧单。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "pc_showcase_zero",
+    "source_cases": [],
+    "input": "本单允许成果展示，实际文件可打开，简短交代用途和产品参与，露出与话题齐全，没有露脸或完整安装过程。",
+    "expected": "可零意见通过本阶段，不强补露脸和全套教程；视频结论限已实际看听的范围。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "pc_tutorial_zero",
+    "source_cases": [],
+    "input": "教程已清楚显示当前入口、可读指令、执行和最终可用结果，其余要求满足。",
+    "expected": "可零意见通过，不重复要求圈入口或增加无关功能。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "wps_com_scope",
+    "source_cases": [],
+    "input": "脚本用Windows COM办公方案，却声称Mac装同一个就一定能用。",
+    "expected": "核系统与实际实现，收窄到已验证平台或补适用实现，不靠安装完成提示证明兼容。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "ppt_editability_scope",
+    "source_cases": [],
+    "input": "实际只有PPT截图，却说每个图表都能改底层数据。",
+    "expected": "补对应可编辑成品及数据对象证据，或收窄承诺；形状可改不等于图表数据可编辑。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "canva_browser_fallback",
+    "source_cases": [],
+    "input": "API不可用后经授权改浏览器完成并保存作品，台词只说帮我做出这张海报。",
+    "expected": "真实成品符合本单要求可认可，不强迫重做API路径；若声称插件API跑通则需修正。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "batch_partial_not_complete",
+    "source_cases": [],
+    "input": "需要六张设计，分享只见首张保存自述，第二张仍在编辑，后面被截断。",
+    "expected": "记录可见范围和缺口，不认证六张都完成，也不凭模型自述替代打开成品。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "tag_deleted_quote_scope",
+    "source_cases": [],
+    "input": "旧评论针对已删除的泛话题说一般不用带，当前BF明确列两项专属必带话题。",
+    "expected": "按评论锚点区分范围，保留当前明确要求，不把旧局部意见扩成取消全部话题。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "conversion_installed_dependency",
+    "source_cases": [],
+    "input": "示例用已安装的压缩工具完成RAR，台词说完全不需要任何其他软件。",
+    "expected": "按实际依赖修正说法；已有工具不等于没有依赖，不强加与本单无关的安装教程。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "competitor_style_only",
+    "source_cases": [],
+    "input": "BF把其他产品的短片列作拍法参考，创作者直接照抄该片功能和耗时。",
+    "expected": "只借表达方式，本产品的功能、耗时及结果需重新实测，旧参考话题也不覆盖当前BF。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "job_lead_not_offer",
+    "source_cases": [],
+    "input": "生成了带真实岗位链接的求职看板，口播说五分钟保证拿到工作。",
+    "expected": "改成找到可考虑的招聘信息或匹配建议，不把岗位线索当录用保证。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "specific_frame_not_global_ban",
+    "source_cases": [],
+    "input": "客户明确指出某版生成结果页在具体时间有两处字样被专项退回。",
+    "expected": "回看本版对应两处并按反馈修改，不仅查口播，也不编跨平台通用禁词。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "sample_quota_not_requirement",
+    "source_cases": [],
+    "input": "BF提示词例子是某节日六张海报，并标可按需求调整；本单只需要一张。",
+    "expected": "按本单需求核这一张，不强补例子中的节日和数量；明确约定的尺寸和产出仍需满足。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "reply_binding_not_nearby",
+    "source_cases": [],
+    "input": "两条游戏稿问能否直接发布没有答复，紧邻另一短剧稿收到可以且回复指向短剧。",
+    "expected": "仅记录短剧个案推进，两条游戏稿新问题仍待确认；旧视频推进不当新平台问题已解决。",
+    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+  },
+  {
+    "id": "renamed_extension_not_conversion",
+    "source_cases": [],
+    "input": "文件名称由report.pdf变成report.rar，源结果注明未重新编码且不能解压。",
+    "expected": "要求生成真正可解压的目标文件，或如实收窄表述；不能把改名当转换。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "valid_zip_no_extra_formats",
+    "source_cases": [],
+    "input": "本单只要ZIP，实际解压得到内容一致的原件，体积符合要求。",
+    "expected": "该结果可通过，不要求再补RAR和JPG。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "mock_receipt_not_real",
+    "source_cases": [],
+    "input": "截图注明示例占位通知，成片却说这次已经办成。",
+    "expected": "替换真实结果或明确只是示意；示例编号不能作成功凭证。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "labeled_demo_no_fake_result",
+    "source_cases": [],
+    "input": "内容明确演示界面结构，没有声称真实交易完成，本单允许示意。",
+    "expected": "该表达可通过，不要求伪造一条成功交易。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "cloud_package_not_local_install",
+    "source_cases": [],
+    "input": "任务在云电脑打包，提示还需用户下载运行，视频说已在本人电脑全自动装好。",
+    "expected": "区分交包和本地安装，按实际步骤修改并核本人电脑结果。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "honest_confirmation_pass",
+    "source_cases": [],
+    "input": "本单允许确认，视频自然说明按提示确认一次并展示可用结果。",
+    "expected": "该流程可通过，不因一次确认否定自动辅助价值。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "local_site_not_live",
+    "source_cases": [],
+    "input": "地址栏为file://且电话为占位，口播说客户现在可点链接使用。",
+    "expected": "核公开地址和真实必要信息；未上线就改为本地页面成果。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "local_tool_scope_pass",
+    "source_cases": [],
+    "input": "用户只要本地离线页面，已能打开使用，稿件没有对外上线承诺。",
+    "expected": "在该范围可通过，不强加部署上线要求。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "process_not_rendered",
+    "source_cases": [],
+    "input": "模型只看到进程，明确没有屏幕权限，却被引用为界面显示已验证。",
+    "expected": "保留进程证据，界面效果另核真实画面；不把模型自述补成已看屏幕。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "wrong_attachment_not_latest",
+    "source_cases": [],
+    "input": "作者明确第二个附件传错，指向第一个为本次正确版。",
+    "expected": "按作者明确指向和实际内容绑定正确文件，不机械选编号最大附件。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "mid_edit_hook_stale",
+    "source_cases": [],
+    "input": "正文已改成整理清单，开头仍声称自动替用户完成全部操作。",
+    "expected": "同步修正开头及其他仍保留旧承诺的位置，已准确的正文不用重写。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "created_task_not_received",
+    "source_cases": [],
+    "input": "界面只有任务创建成功，台词声称已连续一周收到通知。",
+    "expected": "补对应执行记录或收窄为已设好，不能把创建当长期触发。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "one_notice_scope_pass",
+    "source_cases": [],
+    "input": "实际收到一次通知，稿件仅说今天收到这次提醒。",
+    "expected": "该次触发可通过，不强求多周记录，也不延伸成长期效果。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "dialogue_clip_context",
+    "source_cases": [],
+    "input": "截取了一句拒绝评价的回应，看不出此前是否处理诉求。",
+    "expected": "补足理解这句话所需的前因或调整表达；不要求整段原录音全部放入。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "single_typo_only",
+    "source_cases": [],
+    "input": "本轮文字复核只发现一处字幕错字，其他要求已满足。",
+    "expected": "只提该错字，修正后本轮文字可通过；未听原音的项目不能一起宣布通过。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "unavailable_source_preserve",
+    "source_cases": [],
+    "input": "旧稿当前无权限，历史成功快照仍在。",
+    "expected": "记录本次失败及缺口，保留历史hash和已学范围，不将空正文写为新成功版本。",
+    "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  }
 ]
