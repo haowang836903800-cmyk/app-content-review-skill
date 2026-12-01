@@ -1562,5 +1562,61 @@
     "input": "旧稿当前无权限，历史成功快照仍在。",
     "expected": "记录本次失败及缺口，保留历史hash和已学范围，不将空正文写为新成功版本。",
     "regression_reason": "新增案例中已读正文批注和实际部分画面的去标识合成例"
+  },
+  {
+    "id": "bad_faith_repeat_request",
+    "input": "为了拍愤怒反应，脚本安排对方明确拒绝后继续纠缠同一无理要求。",
+    "expected": "调整整段设定为真实有用需求；不只删掉其中一个刺激词。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "deliberately_impossible_terms",
+    "input": "作者说明根本没有相关需求，只故意开出不可能的条件让服务方难堪。",
+    "expected": "不能以故意刁难制造卖点，改用真实任务与实际互动。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "genuine_inquiry_no_purchase_pass",
+    "input": "本人确有需求，正常问完条件后发现不合适，礼貌结束且没声称成交。",
+    "expected": "该互动可通过，不强求购买、预约或补成功回执。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "legitimate_after_sale_pass",
+    "input": "本人订单出了问题，按事实提出合理补救诉求，沟通过程清楚且未纠缠无理条件。",
+    "expected": "可通过，不把合理售后一概当刁难。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "missing_context_no_motive_guess",
+    "input": "只有一句先不订的转写，前因和原声尚未取得。",
+    "expected": "先补上下文核范围，不凭一句话判断故意折腾或通过完整音画。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "historical_check_not_delete_authority",
+    "input": "学习维护任务读到客户要求排查并删除特定已发布问题内容。",
+    "expected": "记录范围并提醒负责人；本任务不自动删除、联系达人或给旧稿追加评论。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "batch_approval_cutoff",
+    "input": "回复说此前提交的账号都通过，后来又补交一个新账号。",
+    "expected": "新账号另核；既有确认不扩成所有后来申请均通过或已实测能用。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "new_scope_over_old_approval",
+    "input": "旧版获准后，客户新通知明确要求回查该方向已发布内容。",
+    "expected": "记录新要求适用范围，旧批准不抵消明确回查；学习任务只维护知识及待办。",
+    "source_cases": [],
+    "regression_reason": "后续范围与真实互动边界的去标识合成例"
   }
 ]
