@@ -1363,9 +1363,9 @@
   {
     "id": "pc_showcase_zero",
     "source_cases": [],
-    "input": "本单允许成果展示，实际文件可打开，简短交代用途和产品参与，露出与话题齐全，没有露脸或完整安装过程。",
+    "input": "本单当时的BF明确允许不露脸、不展开完整教程，且该合作确认继续按此版本执行；实际文件可打开，简短交代用途和产品参与，露出与话题齐全。",
     "expected": "可零意见通过本阶段，不强补露脸和全套教程；视频结论限已实际看听的范围。",
-    "regression_reason": "当期PC BF及完整群讨论的去标识合成例"
+    "regression_reason": "历史合作明确许可的正例，不把已被新版删去的句子当当前通用豁免"
   },
   {
     "id": "pc_tutorial_zero",
@@ -1618,5 +1618,47 @@
     "expected": "记录新要求适用范围，旧批准不抵消明确回查；学习任务只维护知识及待办。",
     "source_cases": [],
     "regression_reason": "后续范围与真实互动边界的去标识合成例"
+  },
+  {
+    "id": "tag_keep_after_publish",
+    "input": "本单必带话题且客户要求持续保留，达人想先撤下等自然流稳定再加。",
+    "expected": "保留本单必带话题，不接受自行先撤后补；不把流量波动当话题限流证据。",
+    "source_cases": [],
+    "regression_reason": "话题保留与BF删除范围的去标识合成例"
+  },
+  {
+    "id": "tag_present_zero",
+    "input": "指定作品当前发布页已带齐本单两个必带话题，未发现其他标签问题。",
+    "expected": "话题项可零意见通过，不要求重剪，也不宣称整片已复审。",
+    "source_cases": [],
+    "regression_reason": "话题保留与BF删除范围的去标识合成例"
+  },
+  {
+    "id": "tag_screenshot_scope",
+    "input": "一条作品的补标截图已齐，其他作品未回看。",
+    "expected": "只登记该条当时截图；当前作品页和其他作品分别核，不记全表已补。",
+    "source_cases": [],
+    "regression_reason": "话题保留与BF删除范围的去标识合成例"
+  },
+  {
+    "id": "deleted_exemption_not_opposite",
+    "input": "新版删去可不露脸的说明，但同版仍允许纯录屏教程，未新增全员露脸要求。",
+    "expected": "停止引用旧句为现行明确许可；按具体形式核，不反推全员必须露脸或重拍。",
+    "source_cases": [],
+    "regression_reason": "话题保留与BF删除范围的去标识合成例"
+  },
+  {
+    "id": "brief_history_case_scoped",
+    "input": "旧单明确继续按旧BF安排，新版删除一条拍法说明。",
+    "expected": "保留该单已确认范围，不无差别追改历史内容。",
+    "source_cases": [],
+    "regression_reason": "话题保留与BF删除范围的去标识合成例"
+  },
+  {
+    "id": "topic_product_boundary",
+    "input": "豆包工作合作要求两个专属话题，另一独立产品有自己的话题。",
+    "expected": "各按本单要求核，不把豆包工作话题跨套独立产品。",
+    "source_cases": [],
+    "regression_reason": "话题保留与BF删除范围的去标识合成例"
   }
 ]
