@@ -1660,5 +1660,61 @@
     "expected": "各按本单要求核，不把豆包工作话题跨套独立产品。",
     "source_cases": [],
     "regression_reason": "话题保留与BF删除范围的去标识合成例"
+  },
+  {
+    "id": "pc_voiceover_use_first",
+    "input": "行业口播稿只照参考念工具很火，没有说本人任务或成品用途。",
+    "expected": "把开场调整为本人真实任务和实际成品的用途，不虚构职业或效果，保留已有清楚过程。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "pc_use_hook_zero",
+    "input": "口播从本人要交的工作文件切入，展示实际成品用途，再清楚交代产品参与。",
+    "expected": "本阶段可零意见通过，不强补技术热度或固定开场模板。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "pc_tutorial_technical_zero",
+    "input": "教程账号从工具和已核实技术背景开场，受众能理解，关键步骤和真实结果齐全。",
+    "expected": "保留合理技术开场，不套行业口播要求强改。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "pc_role_not_format",
+    "input": "职业是教师，但这条面向工具学习受众讲完整操作教程。",
+    "expected": "按本条受众和形式核，不因职业标签就禁止技术介绍。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "pc_reference_metric_stale",
+    "input": "达人直接引用旧参考片的仓库热度数字，没有核当前值。",
+    "expected": "若保留数字先核其来源和对应时间，不把旧数字当现值；不要求所有人都提热度。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "platform_two_reasons",
+    "input": "平台同时列内容提示和格式问题，客户只说改格式重传，尚无新回执。",
+    "expected": "分开跟进，不能记全部通过，也不能只凭笼统内容提示猜具体违规镜头。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "table_split_identity",
+    "input": "新执行表出现同名达人，旧表已有历史稿但迁移关系未确认。",
+    "expected": "保留表和record_id身份，按文档/作品/日期/合作核映射，不按名字合并或抹掉历史。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "capacity_not_creator_quota",
+    "input": "团队提出下周提高周产能，客户用表情接收，没有给每位达人的条数。",
+    "expected": "记录团队计划及接收范围，不当成每位达人内容数量门槛或实际发布完成。",
+    "source_cases": [],
+    "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
   }
 ]
