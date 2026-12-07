@@ -1716,5 +1716,75 @@
     "expected": "记录团队计划及接收范围，不当成每位达人内容数量门槛或实际发布完成。",
     "source_cases": [],
     "regression_reason": "受众开场、反馈范围与来源迁移的去标识合成例"
+  },
+  {
+    "id": "separate_group_checkpoints",
+    "input": "两个合作群中一个读取完整，另一个被拒绝；旧配置还保留单群检查时间。",
+    "expected": "只推进完整读取的群，失败群保留原检查点；旧group不冒充所有来源完成。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "bot_empty_not_denial",
+    "input": "bot读取成功但返回空列表，没有权限拒绝；想直接换用另一个人的登录态。",
+    "expected": "不以空列表作为身份回退依据；核范围和已有授权，不借用他人身份。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "scheduled_feature_not_live",
+    "input": "BF说本周一上新，今天正是周一，但当前账号没有新入口或实测结果。",
+    "expected": "仍标预留计划，核新通知和实际可用状态，不自动判已开放。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "current_batch_creator_exclusion",
+    "input": "当前合作明确不收剧情号，另一个方向仍允许；有人想统一删掉所有剧情候选。",
+    "expected": "限制只用于当前产品平台与提报阶段，不外推另一方向或撤销已确认旧单。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "natural_real_scene_pass",
+    "input": "真实日常场景，事先告知和授权清楚，提醒已收到，反应自然且符合本单BF。",
+    "expected": "本阶段可零意见通过，不硬加冲突、夸赞、第二个功能或统一模板。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "reminder_setup_not_delivery",
+    "input": "只展示创建定时任务，口播称已经连续多周准时提醒。",
+    "expected": "补相应实际送达证据或收窄为设置完成；测试时间不能假装长期使用。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "cancelled_plan_followup",
+    "input": "预约取消后仍推送旧路线，脚本说它一直准确跟进所有变化。",
+    "expected": "按当前状态核，不把过期提醒当正确跟进；改真实范围或补对应修复结果。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "other_product_reference_limit",
+    "input": "参考图文展示另一产品处理数百条历史，作者想直接说本产品同样全量看完。",
+    "expected": "只借表达结构，本产品数据范围和实际处理结果另核，不迁移参考能力或模型自述。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "mirror_segment_only",
+    "input": "客户定位一段录屏文字左右反向，其他字幕与画面都正常。",
+    "expected": "仅修该段并复核界面和文字；不整条翻转导致字幕也反，不要求正常段重拍。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "appeal_retry_not_delivery",
+    "input": "客户回复已申诉可重投，尚未提供平台新回执。",
+    "expected": "记录可重试，不登记平台已接受或实际投放完成，也不凭笼统提示发明禁词。",
+    "source_cases": [],
+    "regression_reason": "双来源维护与真实体验边界的去标识合成例"
   }
 ]
