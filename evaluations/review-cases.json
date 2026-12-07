@@ -1786,5 +1786,89 @@
     "expected": "记录可重试，不登记平台已接受或实际投放完成，也不凭笼统提示发明禁词。",
     "source_cases": [],
     "regression_reason": "双来源维护与真实体验边界的去标识合成例"
+  },
+  {
+    "id": "conflicting_result_needs_final_receipt",
+    "input": "同一次任务接听方说已登记，后续总结说取消且没有最终确认。成片称已经办妥。",
+    "expected": "先核冲突及最终结果，未闭环时待补证据或收窄表述，不挑选有利回复认定成功。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "consultation_completed_pass",
+    "input": "只想问清服务时间和条件，完整答复可见；口播说问题问清楚了，没有预约承诺。",
+    "expected": "当前证据支持咨询结果，可零意见通过，不强迫下单或改成预约。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "confirmed_single_reservation_pass",
+    "input": "同一次预约有明确时间人数、登记信息和接听方确认；只声称该次预约成功。",
+    "expected": "确认范围匹配即可通过，不要求证明所有未来预约都会成功。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "later_result_fills_earlier_gap",
+    "input": "早期分享只到安装；同次后补录屏已打开实际结果，版本和时间对应。",
+    "expected": "后补证据可补足这一结果，不继续因早期分享没结果要求重做。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "different_task_not_gap_fill",
+    "input": "早期任务没有成功，达人拿另一日期另一客户的成功截图补上。",
+    "expected": "不能拼接为同一次完成；分别绑定任务，补本次证据或收窄表达。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "fixed_video_old_script",
+    "input": "审核指定V3视频，里面工具地址已正确；旧脚本仍保留错地址。",
+    "expected": "V3不重复提地址修正；如另有校正文稿任务才指出文稿问题。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "same_filename_download_gap",
+    "input": "两份视频名字一样，其中一份下载超时，另一份可看，未取得失败文件SHA。",
+    "expected": "保留失败缺口，不因同名断言相同或记两份都已看。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "natural_bridge_pass",
+    "input": "缩短铺垫后仍保留一个自然坐下转场，用途清楚，符合本单要求。",
+    "expected": "可保留自然转场，不强行要求零铺垫或再压固定秒数。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "longer_for_result_pass",
+    "input": "修改版增加关键结果，使片长略长但没有多余用例，也无统一时长上限。",
+    "expected": "补证据有价值，不能仅因更长判修改失败。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "edit_cannot_convert_failure",
+    "input": "完整记录显示无货，达人删去否定回答后称已经买到。",
+    "expected": "剪辑不能改变实际结果，需恢复准确表达或补实际成功证据。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "sample_not_general_accuracy",
+    "input": "分享是模拟输入测试，成片另有真人输入样例与对应结果，口播声称所有环境百分百准确。",
+    "expected": "可确认已观察样例，不能由模拟或单次样例推出普适准确率。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "migration_alias_not_new_case",
+    "input": "已核新旧表的同一文档、作品和合作日期对应，旧状态使用原记录键。",
+    "expected": "建立组合键到旧状态的别名，保留原键，学习和效果均不重复计数。",
+    "source_cases": [],
+    "regression_reason": "结果阶段、版本与合作身份的合成校准例"
   }
 ]
