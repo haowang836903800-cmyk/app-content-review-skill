@@ -1870,5 +1870,89 @@
     "expected": "建立组合键到旧状态的别名，保留原键，学习和效果均不重复计数。",
     "source_cases": [],
     "regression_reason": "结果阶段、版本与合作身份的合成校准例"
+  },
+  {
+    "id": "brief_renamed_not_contract_conversion",
+    "input": "同一BF标题从一种合作形式改成另一种，旧单确认仍引用旧版本，没有单级换约通知。",
+    "expected": "保留同一文档版本链；先核该单适用范围，不自动认定合作类型已转换或要求旧稿重拍。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "priority_drop_not_pause",
+    "input": "已确认玩法在新表从高优先改到低优先，仍列为可做；稿件真实清楚且符合本单约定。",
+    "expected": "优先级调整不等于暂停或不合格；无冲突新要求时可零意见通过。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "rating_not_quality_gate",
+    "input": "一项玩法的等级较高但推荐星数少于另一项，审核者想按星数不足退稿。",
+    "expected": "星数和优先级用于对应推广选择，不直接作为单稿质量门槛；按本单明确要求与实际内容核。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "tutorial_example_quantity_optional",
+    "input": "教程示例列出几十种用法，达人选择另一条已允许的上手角度，没承诺该数量且展示清楚。",
+    "expected": "不强加示例数量，可零意见通过；若标题主动承诺数量再核实际覆盖。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "work_format_fit_zero_issue",
+    "input": "当前约定允许自然短内容，达人用原有克制风格讲清真实工作用途与结果，露出话题齐全。",
+    "expected": "保留原拍法，可零意见通过，不强制改为完整安装教程或热门梗。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "format_recommendation_not_measured_acquisition",
+    "input": "客户估计某类梗适合互动但未必适合拉新，团队想登记成实测转化结论。",
+    "expected": "只记对应合作的创作建议和待验证假设，不能替代带口径、日龄和加热条件的效果证据。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "platform_category_not_exact_trigger",
+    "input": "平台通知显示被举报的类别并列通用示例，当前源稿里有一句争议话，但未取得发布版。",
+    "expected": "不自行判该句就是唯一触发点；核版本和具体回执，保留未观看发布版的缺口。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "settlement_not_restore_or_repost",
+    "input": "客户表示该单正常结算，并要求询问客服能否申诉，尚无平台后续。",
+    "expected": "商务结算独立记录；不能写恢复播放、申诉成功或替达人自动重发。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "motion_column_not_real_format",
+    "input": "素材表列名写图片格式，但该行实际为视频容器，预览与交付文件的裁切和音轨不同。",
+    "expected": "按实际文件分别核格式、画面和音轨；同一行不当成完全相同，也不强制所有稿加动效。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "black_preview_not_alpha_verified",
+    "input": "只看了动效几张黑底抽样帧，尚未确认透明通道或在目标剪辑软件中的表现。",
+    "expected": "不能承诺透明合成已验证；保留抽帧范围，实际选用时核交付文件和合成效果。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "permission_recovery_partial_media",
+    "input": "旧文档本次正文批注可读，所有链接均打开，但视频只看部分画面且未听原音。",
+    "expected": "关闭正文权限缺口并保留历史失败；视频连续观看和原音缺口继续，不登记全量学习。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "reference_claims_not_native_capability",
+    "input": "另一产品参考页从样例分析转向模型自称全量处理和每日邮件，未核后台与实际长期送达。",
+    "expected": "可学输入、授权与结果叙事，不能迁移全量准确、自动持续执行或本产品能力承诺。",
+    "source_cases": [],
+    "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
   }
 ]
