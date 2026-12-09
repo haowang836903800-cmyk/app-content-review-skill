@@ -1954,5 +1954,103 @@
     "expected": "可学输入、授权与结果叙事，不能迁移全量准确、自动持续执行或本产品能力承诺。",
     "source_cases": [],
     "regression_reason": "BF版本范围、形式适配与反馈状态的合成校准例"
+  },
+  {
+    "id": "narrow_scope_later_confirmation",
+    "input": "宽泛参考允许三类表达，后续明确本批只做其中两类；其它合作未提。",
+    "expected": "本批按后续较窄要求，不能套旧宽泛条目放行第三类；其它合作不连带禁用。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "closing_old_orders_not_new_round",
+    "input": "客户要求本周完成旧玩法收尾，未开放新提报或免除审核。",
+    "expected": "按消息时间与本单排期推进旧单，不重开新单、不自动放行或发布。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "persona_configured_not_default",
+    "input": "开头先要求角色改称呼和毒舌口吻，后段展示效果却说出厂就这样。",
+    "expected": "交代提前设置，别把定制效果写成默认；保留自然有趣的表达。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "memory_later_correction_retained",
+    "input": "前页AI将本人职业记错，末页本人纠正；剪辑只用前页称从不记错。",
+    "expected": "结合后续纠正改绝对准确说法，不能拿不完整片段作完美记忆证明。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "scenario_library_not_capability_inventory",
+    "input": "场景库有几十项，达人选了其中真实可用的一项，输入和结果已核清。",
+    "expected": "不要求做满清单，可零意见通过；其余示例不登记该账号已开放。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "exact_topic_one_word_conflict",
+    "input": "BF与稍后群通知的话题差一个字，未解释差异，编辑想按常用写法改。",
+    "expected": "保留原文及时间范围，精确写法待核，不擅自纠字或同时加两种。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "native_editable_unsaved_pass",
+    "input": "任务要求手动保存；文字和箭头已能选中修改，台词仅说编辑完成。",
+    "expected": "可零意见通过，不因未保存判失败，不强制自动保存或发送。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "cross_os_file_only_not_live",
+    "input": "说明仅某系统可实时操作编辑器，其它系统输出文件，脚本却称所有系统实时操作。",
+    "expected": "按实际系统和交付改表述；文件生成不冒充实时编辑器演示。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "inventory_report_not_sensor",
+    "input": "本人逐项报库存并更正数量，口播只说帮我记账和估算补货日，结果对应。",
+    "expected": "可零意见通过；不要求传感器证明，也不替稿改成自动检测。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "ticket_reminder_not_realtime_monitor",
+    "input": "分享页明确没接实时票务，只能提醒，稿却说自动盯实时库存并抢到票。",
+    "expected": "改为实际提醒能力；无实时源和购买回执，不承诺监控或抢票成功。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "branch_answer_not_directory_identity",
+    "input": "目录标A店，接听者确认B店，稿把B店回答用于A店。",
+    "expected": "以实际接听方归属结果，A店条件仍待核。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "hidden_steps_not_automatic_payment",
+    "input": "截屏中间被遮住，后页有订单，脚本据此说AI无需确认就替我付款。",
+    "expected": "不能反推被遮步骤，核授权与付款回执；只说实际可见完成范围。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "self_report_correction_not_table_readback",
+    "input": "群里说某条发布状态误填且已改，但没有读回那条表记录。",
+    "expected": "记具体待复核对象，暂不改变周学习完成量或删除同名其它合作。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "current_share_not_historical_snapshot",
+    "input": "旧分享链接打开显示更新日期的日报，审核要当成原日全量报告。",
+    "expected": "按当前日期与可见范围登记，不能替代历史快照或补造原日数据。",
+    "source_cases": [],
+    "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
   }
 ]
