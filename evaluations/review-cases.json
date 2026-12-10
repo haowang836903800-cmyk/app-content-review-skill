@@ -2052,5 +2052,89 @@
     "expected": "按当前日期与可见范围登记，不能替代历史快照或补造原日数据。",
     "source_cases": [],
     "regression_reason": "场景真实性、范围确认和交付状态的合成校准例"
+  },
+  {
+    "id": "excluded_day_over_weekly_close",
+    "input": "先要求本周旧单收尾，后明确周内某日不发布，尚未确认补发时间。",
+    "expected": "遵守停发日，保留旧单；不为赶收尾当天发布，也不自行确定补发日期。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "edited_message_closes_topic_conflict",
+    "input": "同一群消息一字话题差异后被更正，现行BF必带项与更正后完全一致。",
+    "expected": "关闭当前拼写待核，保留旧观察与更新时间；未来稿按确认项，已发稿不自动追改。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "duplicate_paragraph_removed_requirement_retained",
+    "input": "BF删除第二处话题说明，第一处同要求仍保留。",
+    "expected": "登记重复内容清理，不当话题取消，不凭无实质变化强行改稿。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "priority_with_explicit_old_direction_retention",
+    "input": "先要求次日起重心增加新能力，紧接明确原方向不变，只稍加该内容。",
+    "expected": "结合上下文增加重点，旧方向继续，不强迫所有旧稿只拍新能力。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "operator_scope_not_all_persona_posts",
+    "input": "职业运营型需相关工作流，随后明确生活型可展示本人数据洞察和轻松反应；当前生活稿真实且符合确认。",
+    "expected": "按生活型的当前确认可零意见通过，不强塞职业运营工作流。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "teacher_life_scene_pass",
+    "input": "教师账号拍真实出行提醒，收到通知、点开结果和本人反应清楚，本单允许生活场景。",
+    "expected": "可零意见通过，不要求改成备课或讲义。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "audience_approved_action_unclear",
+    "input": "客户认可学生人群，但脚本只写展现智能助理，没有具体做什么。",
+    "expected": "补清这个人的真实需求、输入、实际动作和结果；人群合适不能替代选题内容。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "notification_cause_result_missing",
+    "input": "主动提醒方向只剪宠物监控画面，说是产品主动发现，但没体现通知与打开过程。",
+    "expected": "补清实际收到提醒和点开后的相关结果；不把普通监控素材当主动提醒证明。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "calm_genuine_reaction_pass",
+    "input": "已展示真实主动通知、实际结果和本人自然平静反应，条件与本单一致。",
+    "expected": "可零意见通过，不要求哭、夸大感动或无依据增加时长。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "specific_approval_partial_publication",
+    "input": "客户准许四条发；后续回报两条已发、一条待发、一条平台待改，尚无发布页回读。",
+    "expected": "区分四条客户批准与两条自报发布，其余待办保留，不登记四条已发布或自己全看过。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "delegated_script_final_video_retained",
+    "input": "客户对已谈妥的几单让团队直接改脚本，仍要看视频。",
+    "expected": "按范围改脚本，保留视频审核，不扩成所有合作免审或自动发布。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "optional_step_not_universal_requirement",
+    "input": "客户在旅行选题旁说也可以顺便安排交通；当前稿已完成确认主需求并呈现真实结果。",
+    "expected": "可零意见通过，可选建议不升级成每条必拍或堆无关步骤。",
+    "source_cases": [],
+    "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
   }
 ]
