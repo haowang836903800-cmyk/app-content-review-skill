@@ -2136,5 +2136,103 @@
     "expected": "可零意见通过，可选建议不升级成每条必拍或堆无关步骤。",
     "source_cases": [],
     "regression_reason": "真实场景、后续澄清与审核阶段的合成校准例"
+  },
+  {
+    "id": "pov_text_can_be_opening",
+    "input": "本单允许短POV工作氛围，画面清楚，文字已交代主题，无口播铺垫且符合其它要求。",
+    "expected": "可零意见通过，不强加真人开场或完整教程。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "shared_bf_does_not_expand_local_koc_scope",
+    "input": "一份BF同时写多种合作，其中短POV给CPE；客户同日明确本批KOC只选真人分享或产物展示。",
+    "expected": "本批按较窄范围，不能仅因共用BF就放行纯POV。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "partner_process_over_sample_duration",
+    "input": "参考短片给出建议秒数，后续客户允许本类KOC多展示生成过程；当前片过程必要、结果真实且节奏清楚。",
+    "expected": "可零意见通过，不按另一类示例的秒数机械判超时。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "on_camera_feature_recital",
+    "input": "真人对镜把功能列表念完，没有本人的需求、结果或产品参与。",
+    "expected": "补一个真实具体问题及成果，围绕如何帮到本人讲，不用增加无关功能。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "natural_discovery_opening_pass",
+    "input": "真人以自然发现切入，随后讲清需求、真实结果、当前入口和必要过程，本单未限定产物必须第一帧。",
+    "expected": "可零意见通过，不强制所有人改成产物第一帧。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "old_entertainment_reference_current_work",
+    "input": "工作推广BF附旧娱乐案例用于真人表现参考，脚本直接照搬娱乐题材并说引用就代表选题已获准。",
+    "expected": "参考表达形式与选题许可分开，按当前工作方向及本单确认选实际需求。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "reverse_story_real_history_pass",
+    "input": "先展示真实后续关心，再补先前本人提到的事；前后日期、条件、消息发出者清楚。",
+    "expected": "可零意见通过，倒叙不等于伪造；不强制改回时间顺序。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "reverse_story_denies_known_input",
+    "input": "片中先展示关心，再出现本人此前提供的信息，但口播说从没告诉过它。",
+    "expected": "改成记得之前说过的事，保持真实因果，不删除真实输入去制造惊喜。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "reaction_sender_and_running_state",
+    "input": "用户在自己消息上点表情，任务还显示进行中，口播却说助理主动发来庆祝并已全部完成。",
+    "expected": "分清表情发出者和任务实际状态；仅修改不匹配的表述，不推断隐藏执行已完成。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "annual_prompt_is_not_permission",
+    "input": "参考图文提问写着全年点赞和全部朋友聊天，当前脚本据此声称产品默认能读取所有记录。",
+    "expected": "核实际授权和可取得范围，只描述本次真实依据；提示词及AI回答不是数据权限证明。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "bespoke_direction_specificity",
+    "input": "当前表允许自定义方向，具体成果不属于既有选项；已写清真实需求、产物、适用BF和表达形式。",
+    "expected": "分类本身可通过，不强塞错误旧项目；自定义不免除功能与内容审核。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "removed_example_not_current_requirement",
+    "input": "完整批注明确否定某例，作者答复撤除，现正文已删除，但旧清单仍要求照拍。",
+    "expected": "保留历史版本，停止沿用被撤示例；不外推为全部类似表现形式禁止。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "script_request_over_other_batch_exception",
+    "input": "旧批少数单允许团队自改脚本，当前新批客户明确催提交脚本。",
+    "expected": "新批仍交脚本审，不继承不属于本单的简化授权。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "free_play_not_existing_project_escape",
+    "input": "有现成项目与脚本内容相符，执行人想改选自定义以绕过对应BF。",
+    "expected": "保留对应项目和审核条件；自定义只用于实际不在既有分类的内容。",
+    "source_cases": [],
+    "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
   }
 ]
