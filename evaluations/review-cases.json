@@ -2234,5 +2234,117 @@
     "expected": "保留对应项目和审核条件；自定义只用于实际不在既有分类的内容。",
     "source_cases": [],
     "regression_reason": "分型表达、真实因果与本批权限的合成校准例"
+  },
+  {
+    "id": "test_one_step_no_padding",
+    "input": "本批只验证寄件能否叫到取件员。本人说清场景，展示确认、接单和上门，隐私处理好，未顺带演示报销。",
+    "expected": "这个环节零意见通过。别强塞第二个任务，也不要求重拍其它批次。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "test_one_step_too_many",
+    "input": "本批要求只看预约上门，脚本大半讲自动同步给整个办公室，还没展示有人接单。",
+    "expected": "收回到本次任务，给到合适的结果画面。不要用无关外发补充卖点。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "scope_old_video_retained",
+    "input": "后续要求在写的新脚本转向，明确已拍成片照旧。旧片按原要求交齐，唯一差异是没加新玩法。",
+    "expected": "零意见通过。按之前确定的范围复核旧片。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "result_boundary_request",
+    "input": "客服说已提交，界面显示等待商户电话。字幕写“周五下午的体验课已经约好了”。",
+    "expected": "只能说已申请、等回电。要讲约好，补对方确认日期和时段。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "threshold_relaxed_before_success",
+    "input": "原条件是步行十分钟，后来改成坐车二十分钟才找到场地，成片仍报原条件。",
+    "expected": "把放宽条件的过程和最终结果放在一起。不能用改后的结果证明原条件也满足。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "real_visit_not_purchase",
+    "input": "明确标注体验演示，现场拍了两间排练室，按同样时段和费用比较，没有声称已付款。",
+    "expected": "比较和演示边界清楚，零意见通过。无需为证明体验真的付费。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "source_material_not_capability",
+    "input": "参考片展示另一款工具自动付款。当前版本只出报价，口播却称已替我买单。",
+    "expected": "保留发现便宜选项的反应，按本次实测讲到报价为止。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "exact_chips_not_cover",
+    "input": "标题图上的字正确，实际发布话题中有同音错字，作品和完整话题均已核实。",
+    "expected": "单独记录发布话题偏差，不能用封面抵消。学习任务不自动追评。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "partial_chip_list",
+    "input": "截屏只显示首个话题，文案末尾有展开按钮。",
+    "expected": "需补看完整列表，暂不判漏带。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "false_alarm_scoped",
+    "input": "平台提示拦截，客户复核确认该版本内容无误，通知稍后重试。",
+    "expected": "不强行改词。单条复核不证明已重试成功，也不给其他稿免审。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "system_icon_distinct",
+    "input": "新规范替换旧品牌素材。视频是系统桌面实录，图标由系统切圆角，未另贴品牌图。",
+    "expected": "零意见通过。无需把实录桌面改成完整品牌组合。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "nontransferable_voiceover",
+    "input": "普通分享者使用自然口吻，有真实经历和结果，参考片的职业、音色和开场词不同。",
+    "expected": "这些差异本身不提改稿。只借叙事思路，避免模仿身份。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "price_identity_not_inferred",
+    "input": "报价符合预算，店铺名与品牌相似，脚本声称拿到了官方最低价。",
+    "expected": "实际报价、店铺身份和最低价分别核。依据不足只保留已核实的报价。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "manual_fallback_not_auto",
+    "input": "用户把一条内容手动转给助手，字幕说它全天自动看完账号历史。",
+    "expected": "如实交代手动分享和实际范围。要讲自动跟进，补授权、触发条件和后续结果。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "no_data_causal_casting",
+    "input": "客户说本轮更喜欢本人出镜，只有几个名字，缺少作品级加热和日龄数据。",
+    "expected": "本批按确认选拍法，不按外貌筛人，也不宣称露脸必然增加互动。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "single_check_not_persistent",
+    "input": "每天定时查看一次余票，旁白说全天实时锁座。",
+    "expected": "说清查看频率和有变化才提醒，留座要另有确认。",
+    "source_cases": [],
+    "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
   }
 ]

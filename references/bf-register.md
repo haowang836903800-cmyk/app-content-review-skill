@@ -94,7 +94,7 @@ PC工作场景BF新增空段落，并删除成果展示中的“可以不露脸�
 |---|---|---|
 |[最新电子设备BF](https://bytedance.larkoffice.com/wiki/LEN4wSYxki5e70kLcD5cjBCYnqg)|doc JhOtdp6vwoNRBXxs6d4cb2bKnmd，rev115（11月18日仅空段落变化）|当前硬件工具玩法；仍是App/Peiyao项目|
 |[PA BF](https://bytedance.larkoffice.com/wiki/KhbywpVgQi0dVnk7pWccNl80nvf)|doc M9cndE7q2olU3lxkyTqcESUsnse，rev330|PA旧单/经确认继续的需求|
-|[品牌VIS](https://bytedance.larkoffice.com/wiki/BiBHwYH2ziqjHgkTnnRc8GyKnZf)|doc EY2bdeTERo2ma7xc3Gfcm2kvn6e，rev2444|品牌标志、组件、官号模板的适用边界|
+|品牌视觉规范（旧版已废弃）|仅供历史核对，新稿查获准的替代版|品牌标志、组件、官号模板分开判断|
 |[项目Brief文件夹入口](https://zqyd2vqyqmy.feishu.cn/drive/folder/J1vEfYfBalWyQAdDoqHc91renzc)|25文件夹/188条目录项|旧BF、SOP、项目交接；最新群指令优先按方向核实|
 
 ## 2026-11-14核对
@@ -212,3 +212,7 @@ PA包括盯价、机票、邮件/订阅、收藏、餐厅/行程、健身、星�
 ## 2026-12-11学习补充
 
 结合新的分类参考、完整批注和后续确认，细化短展示、真人分享、建议时长与本批范围；补充真实对话的倒叙因果、任务和表情状态、自定义分类及撤下示例的处理。具体活动方向、字段坐标、话题和来源仅留本机。新增参考链接均尝试打开；局部视频、主页页头和不可访问入口分别保留缺口，未听原音不计完整音画。
+
+## 2026-12-15 版本与适用范围
+
+品牌总规范已指向替代版本。旧记录只供追溯，先查当前批准的品牌资源，区分完整组合、系统图标、产品线专属标志和官方账号模板。单独产品线的规范仍按本单核对。共用参考改为引用独立文档时，跟进引用中的正文和批注，继续应用本批更具体的范围。详细来源及未完成项留在本机。

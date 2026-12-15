@@ -373,13 +373,48 @@ def apply_plan(plan, receipt_path):
     return receipt
 
 
+def check_topics(required, observed, complete=False):
+    """Compare one verified list of required labels with one version's topic chips."""
+    def labels(items):
+        if not isinstance(items, list):
+            raise ValueError("每个话题单列，不能传整篇文案")
+        unique = {}
+        for label in items:
+            if not isinstance(label, str):
+                raise ValueError("话题须为文字")
+            tag = label.strip().removeprefix("#")
+            if not tag or "#" in tag or tag != tag.strip() or any(c in tag for c in "\r\n"):
+                raise ValueError("每项只填一个完整话题")
+            unique["#" + tag] = None
+        return list(unique)
+
+    needed, actual = labels(required), labels(observed)
+    if not needed or type(complete) is not bool:
+        raise ValueError("先核实本单必带话题和读取范围")
+    missing = [tag for tag in needed if tag not in actual]
+    return {
+        "status": ("needs_evidence" if not complete else
+                   "missing_required" if missing else "matched"),
+        "matched": [tag for tag in needed if tag in actual],
+        "missing": missing if complete else [],
+        "unverified": missing if not complete else [],
+        "other_observed": [tag for tag in actual if tag not in needed],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest='command', required=True)
     p = sub.add_parser('snapshot'); p.add_argument('--url', required=True); p.add_argument('--out', required=True)
     p = sub.add_parser('plan'); p.add_argument('--snapshot', required=True); p.add_argument('--issues', required=True); p.add_argument('--out', required=True)
     p = sub.add_parser('apply'); p.add_argument('--plan', required=True); p.add_argument('--receipt', required=True)
+    p = sub.add_parser('topics', help='本地逐项核对单个版本的必带话题，不联网、不写评')
+    p.add_argument('--input', required=True)
     a = ap.parse_args()
+    if a.command == 'topics':
+        data = json.loads(Path(a.input).read_text(encoding='utf-8'))
+        print(json.dumps(check_topics(**data), ensure_ascii=False))
+        return
     if a.command == 'snapshot':
         result = snapshot(a.url); save(a.out, result)
         print(json.dumps({'document_id': result['document_id'], 'blocks': len(result['blocks']), 'comments': len(result['comments'])}))

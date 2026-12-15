@@ -196,4 +196,41 @@ class ReviewTest(unittest.TestCase):
         with self.assertRaises(ValueError):r.prepare(snap(),q)
 
 
+class TopicCheckTests(unittest.TestCase):
+    def test_exact_and_extra(self):
+        got = r.check_topics(["#家里小事", "省时间"], ["省时间", "#记录", "#家里小事"], True)
+        self.assertEqual(got["status"], "matched")
+        self.assertEqual(got["other_observed"], ["#记录"])
+
+    def test_homophone_is_not_a_match(self):
+        got = r.check_topics(["#打开新世界"], ["#打开新世届"], True)
+        self.assertEqual(got["missing"], ["#打开新世界"])
+        self.assertEqual(got["status"], "missing_required")
+
+    def test_duplicate_or_substring_cannot_cover_another_label(self):
+        got = r.check_topics(["#日常", "#日常片段"], ["#日常片段", "#日常片段"], True)
+        self.assertEqual(got["missing"], ["#日常"])
+
+    def test_partial_view_is_not_a_missing_tag(self):
+        got = r.check_topics(["#日常", "#修理"], ["#日常"])
+        self.assertEqual(got["status"], "needs_evidence")
+        self.assertEqual(got["missing"], [])
+        self.assertEqual(got["unverified"], ["#修理"])
+
+    def test_invalid_input_is_not_a_pass(self):
+        for req, got, done in [([], [], True), (["A"], None, True), (["A"], ["#"], True),
+                               (["A"], ["#A#B"], True), (["A"], ["A"], "false")]:
+            with self.assertRaises(ValueError):
+                r.check_topics(req, got, done)
+
+    def test_topic_cli_local_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "tags.json"
+            p.write_text(json.dumps({"required":["#A"], "observed":[], "complete":True}))
+            with patch.object(r, "cli", side_effect=AssertionError), patch.object(
+                    r.sys, "argv", ["review", "topics", "--input", str(p)]), patch("builtins.print") as out:
+                r.main()
+                self.assertEqual(json.loads(out.call_args[0][0])["missing"], ["#A"])
+
+
 if __name__=='__main__': unittest.main()
