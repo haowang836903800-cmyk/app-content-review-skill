@@ -233,4 +233,58 @@ class TopicCheckTests(unittest.TestCase):
                 self.assertEqual(json.loads(out.call_args[0][0])["missing"], ["#A"])
 
 
+class TestAttachmentThreads(unittest.TestCase):
+    def setUp(self):
+        self.s = snap('<source id="v2" name="same.mp4"/><source id="v1" name="same.mp4"/><p id="p">正文</p>')
+        self.s.update(comments_complete=True, comments=[{
+            'comment_id': 'c', 'is_solved': True,
+            'extra': {'content_anchor_id': 'v1'},
+            'relation': {'relation': json.dumps({'doc': {'positionInfo': {'blockID': 'v1'}}})},
+        }])
+
+    def test_same_file_name_different_blocks(self):
+        self.assertEqual(r.attachment_threads(self.s)['attachments'], {'v2': [], 'v1': ['c']})
+
+    def test_conflicting_anchor_is_not_a_version(self):
+        self.s['comments'][0]['extra']['content_anchor_id'] = 'v2'
+        self.assertEqual(r.attachment_threads(self.s), {
+            'attachments': {'v2': [], 'v1': []}, 'other_or_uncertain': ['c']})
+
+    def test_deleted_whole_text_and_missing_are_separate(self):
+        self.s['comments'][0]['relation']['content_deleted'] = True
+        self.s['comments'].extend([
+            {'comment_id': 'd', 'is_whole': True, 'extra': {'content_anchor_id': 'v2'}},
+            {'comment_id': 'e', 'relation': {'block_ids': ['p']}},
+            {'comment_id': 'f', 'relation': {'block_ids': ['gone']}},
+            {'comment_id': 'g', 'quote': 'same.mp4'}])
+        self.assertEqual(r.attachment_threads(self.s)['other_or_uncertain'], list('cdefg'))
+
+    def test_incomplete_snapshot_and_replies(self):
+        self.s['comments_complete'] = False
+        with self.assertRaises(ValueError):
+            r.attachment_threads(self.s)
+        self.s['comments_complete'] = True
+        self.s['comments'][0]['reply_list'] = {'has_more': True}
+        with self.assertRaises(ValueError):
+            r.attachment_threads(self.s)
+
+    def test_nested_reply_pagination(self):
+        pages = [{'items': [{'comment_id': 'c', 'reply_list': {'has_more': True}}]},
+                 {'items': ['first'], 'has_more': True, 'page_token': 'next'},
+                 {'items': ['last'], 'has_more': False}]
+        with patch.object(r, 'cli', side_effect=pages):
+            self.assertEqual(r.comments('url')[0]['reply_list']['replies'], ['first', 'last'])
+
+    def test_offline_attachment_cli(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'snap.json'
+            p.write_text(json.dumps(self.s))
+            with patch.object(r, 'cli', side_effect=AssertionError), patch.object(
+                    r.sys, 'argv', ['review', 'attachments', '--snapshot', str(p)]), patch('builtins.print') as out:
+                self.assertEqual(r.main(), None)
+                result = json.loads(out.call_args[0][0])
+                self.assertEqual(result['attachments']['v1'], ['c'])
+                self.assertNotIn('same.mp4', str(result))
+
+
 if __name__=='__main__': unittest.main()

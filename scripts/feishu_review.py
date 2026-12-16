@@ -71,7 +71,7 @@ def paginate(command, *args):
 def comments(url):
     cards = paginate('+list-comments', '--url', url, '--solved-status', 'all', '--need-relation')
     for card in cards:
-        if card.get('has_more'):
+        if card.get('has_more') or (card.get('reply_list') or {}).get('has_more'):
             replies = paginate('+list-replies', '--url', url, '--comment-id', card['comment_id'])
             card['reply_list'] = {'replies': replies}
             card['has_more'] = False
@@ -158,30 +158,50 @@ def root_comment_text(card):
     return comment_text({'reply_list': {'replies': replies[:1]}})
 
 
-def anchored_to(card, block_id):
+def anchor_ids(card):
+    """Return explicit block references only, including serialized relations."""
     if card.get('is_whole') is True or (card.get('relation') or {}).get('content_deleted'):
-        return False
+        return set()
 
-    def contains(value):
+    def collect(value):
         if isinstance(value, str):
             try:
-                decoded = json.loads(value)
+                value = json.loads(value)
             except ValueError:
-                return False
-            return contains(decoded) if isinstance(decoded, (dict, list)) else False
+                return
         if isinstance(value, list):
-            return any(contains(v) for v in value)
-        if isinstance(value, dict):
+            for item in value:
+                yield from collect(item)
+        elif isinstance(value, dict):
             for key, child in value.items():
-                if key in ('content_anchor_id', 'blockID', 'block_id') and child == block_id:
-                    return True
-                if key == 'block_ids' and isinstance(child, list) and block_id in child:
-                    return True
-                if contains(child):
-                    return True
-        return False
+                if key in ('content_anchor_id', 'blockID', 'block_id') and isinstance(child, str) and child:
+                    yield child
+                if key == 'block_ids' and isinstance(child, list):
+                    yield from (item for item in child if isinstance(item, str) and item)
+                yield from collect(child)
 
-    return contains({'extra': card.get('extra'), 'relation': card.get('relation')})
+    return set(collect({'extra': card.get('extra'), 'relation': card.get('relation')}))
+
+
+def anchored_to(card, block_id):
+    return block_id in anchor_ids(card)
+
+
+def attachment_threads(snap):
+    """Group a complete snapshot by exact source block, never by file order or name."""
+    if snap.get('comments_complete') is not True or not isinstance(snap.get('comments'), list):
+        raise ValueError('请先读全批注')
+    attachments = {k: [] for k, b in snap['blocks'].items() if b['tag'] == 'source'}
+    other = []
+    for card in snap['comments']:
+        if card.get('has_more') or (card.get('reply_list') or {}).get('has_more'):
+            raise ValueError('有回复尚未读全')
+        refs = anchor_ids(card)
+        if len(refs) == 1 and refs.issubset(attachments):
+            attachments[next(iter(refs))].append(card['comment_id'])
+        else:
+            other.append(card['comment_id'])
+    return {'attachments': attachments, 'other_or_uncertain': other}
 
 
 def matching_comments(cards, issue):
@@ -410,7 +430,12 @@ def main():
     p = sub.add_parser('apply'); p.add_argument('--plan', required=True); p.add_argument('--receipt', required=True)
     p = sub.add_parser('topics', help='本地逐项核对单个版本的必带话题，不联网、不写评')
     p.add_argument('--input', required=True)
+    p = sub.add_parser('attachments', help='只读核对各附件上的批注，不判断是否已修改')
+    p.add_argument('--snapshot', required=True)
     a = ap.parse_args()
+    if a.command == 'attachments':
+        print(json.dumps(attachment_threads(json.loads(Path(a.snapshot).read_text(encoding='utf-8'))), ensure_ascii=False))
+        return
     if a.command == 'topics':
         data = json.loads(Path(a.input).read_text(encoding='utf-8'))
         print(json.dumps(check_topics(**data), ensure_ascii=False))

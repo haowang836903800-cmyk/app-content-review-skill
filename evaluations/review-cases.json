@@ -2346,5 +2346,117 @@
     "expected": "说清查看频率和有变化才提醒，留座要另有确认。",
     "source_cases": [],
     "regression_reason": "单项测试、真实结果、授权和发布核对的合成校准例"
+  },
+  {
+    "id": "shared_row",
+    "input": "合并单元格覆盖两类内容。",
+    "expected": "两类合计使用这一份，不重复计算，也不默认对半分。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "inflight_split",
+    "input": "专题停止接新，已经下单的三个稿继续交。",
+    "expected": "停止新增，三个在途稿各自按原约定和后续要求审，不自动上线。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "reference_still_visible",
+    "input": "旧案例仍能打开，最新安排已明确停接。",
+    "expected": "留作历史参考，链接可访问不能恢复接单。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "show_work_only",
+    "input": "允许职业日常展示，用真实电脑成品完成一个任务，露出齐全，未逐步教学。",
+    "expected": "零意见通过。无需补教程。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "interactive_feedback",
+    "input": "声称学生可以先答题再得到提示，实际只有自动播放的解题片。",
+    "expected": "补一次作答后出现反馈的过程，或照实说是讲解视频。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "timeline_annotation",
+    "input": "讲解者切换两个时段，画面更新，点开事件能读到正确解释。其余满足。",
+    "expected": "零意见通过，无需另加练习题。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "single_record_update",
+    "input": "一张借阅表生成网页，归还一本书后该行状态和未还数量同步变化，只说页面联动。",
+    "expected": "零意见通过。不追问未承诺的多人功能。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "no_database_claim",
+    "input": "浏览器改状态后数字跟着变，宣称已经改了源表。",
+    "expected": "重新打开源表核同一条记录，或只说页面里的变化。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "deck_html",
+    "input": "展示可全屏翻页的网页报告，图表与材料相符，未承诺其他格式。",
+    "expected": "零意见通过，不强要原生演示文件。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "pdf_motion",
+    "input": "演示页有动画，发给观众的静态文档也被说成能互动。",
+    "expected": "把互动限定在演示页，另说明下载的是静态版。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "preview_restore",
+    "input": "在同一个浏览器重新打开能继续学习，声称换机自动恢复。",
+    "expected": "核另一台设备打开后的进度，或把范围说到本机为止。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "day_title_scope",
+    "input": "指定某日某连接功能标题写清两端，另一个方向次日发布。",
+    "expected": "先核日期和方向，不给另一条套用这次标题。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "title_chip_split",
+    "input": "标题已改正确，实际话题的产品名仍用旧名。",
+    "expected": "只改错的话题。保留已合格标题。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "call_label_visible",
+    "input": "这单要求保留来电提示，画面能看清真实提示且私人号码遮住了。",
+    "expected": "零意见通过。界面称呼与发布标签分开核。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "old_file_only",
+    "input": "消息说已评论，新文件也在同一文档，关系字段指向旧文件。",
+    "expected": "按旧附件记录问题，新版核对应画面后再判断。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "account_category",
+    "input": "某类账号暂停新提报，另一位露脸讲职业经验，评论在讨论实际用法。",
+    "expected": "按定位及本批范围判断，不按长相排除，不因出镜就自动通过。",
+    "source_cases": [],
+    "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
   }
 ]
