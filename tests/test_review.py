@@ -287,4 +287,57 @@ class TestAttachmentThreads(unittest.TestCase):
                 self.assertNotIn('same.mp4', str(result))
 
 
+class TopicComparisonTests(unittest.TestCase):
+    def setUp(self):
+        self.tags = ["#画册", "#春日展览"]
+        self.ok = {"observed": self.tags, "complete": True}
+        self.typo = {"observed": ["画册", "#春日展览会"], "complete": True}
+
+    def test_missing_at_publication(self):
+        out = r.compare_topics(self.tags, self.ok, self.typo, True)
+        self.assertEqual(out["missing_only_at_publish"], ["#春日展览"])
+        self.assertEqual(out["missing_only_in_draft"], [])
+        self.assertEqual(out["published"]["other_observed"], ["#春日展览会"])
+
+    def test_old_draft_gap_does_not_transfer(self):
+        out = r.compare_topics(self.tags, self.typo, self.ok, True)
+        self.assertEqual(out["missing_only_in_draft"], ["#春日展览"])
+        self.assertEqual(out["published"]["status"], "matched")
+
+    def test_shared_gap_only_counted_once(self):
+        out = r.compare_topics(self.tags, self.typo, self.typo, True)
+        self.assertEqual(out["missing_in_both"], ["#春日展览"])
+        self.assertEqual(out["missing_only_at_publish"], [])
+
+    def test_incomplete_either_side(self):
+        for a, b in ((self.typo, self.ok), (self.ok, self.typo)):
+            unknown = dict(a, complete=False)
+            for first, second in ((unknown, b), (b, unknown)):
+                out = r.compare_topics(self.tags, first, second, True)
+                self.assertFalse(out["comparable"])
+                self.assertNotIn("missing_in_both", out)
+
+    def test_unverified_work_is_separate(self):
+        out = r.compare_topics(self.tags, self.typo, self.ok)
+        self.assertFalse(out["comparable"])
+        self.assertNotIn("missing_only_in_draft", out)
+        with self.assertRaises(ValueError):
+            r.compare_topics(self.tags, self.typo, self.ok, "false")
+        with self.assertRaises(ValueError):
+            r.compare_topics(self.tags, self.typo, {}, True)
+
+    def test_diff_cli_read_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "pair.json"
+            payload = json.dumps(dict(required=self.tags, draft=self.ok,
+                                      published=self.ok, same_work=True))
+            path.write_text(payload, encoding="utf-8")
+            with patch("sys.argv", ["review", "topic-diff", "--input", str(path)]), patch("builtins.print") as out:
+                r.main()
+            result = json.loads(out.call_args[0][0])
+            self.assertTrue(result["comparable"])
+            self.assertEqual(result["missing_in_both"], [])
+            self.assertEqual(path.read_text(encoding="utf-8"), payload)
+
+
 if __name__=='__main__': unittest.main()

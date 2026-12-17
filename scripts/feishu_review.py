@@ -422,6 +422,28 @@ def check_topics(required, observed, complete=False):
     }
 
 
+def compare_topics(required, draft, published, same_work=False):
+    """Compare two caption snapshots under the same verified requirements."""
+    def check(side):
+        if not isinstance(side, dict) or "observed" not in side:
+            raise ValueError("分别提供稿件和发布页的话题列表")
+        return check_topics(required, side["observed"], side.get("complete", False))
+
+    if type(same_work) is not bool:
+        raise ValueError("同一作品及适用要求须明确核实")
+    before, after = check(draft), check(published)
+    result = {"draft": before, "published": after, "comparable": False}
+    if not same_work or "needs_evidence" in (before["status"], after["status"]):
+        return result
+    result.update(
+        comparable=True,
+        missing_only_at_publish=[t for t in after["missing"] if t in before["matched"]],
+        missing_only_in_draft=[t for t in before["missing"] if t in after["matched"]],
+        missing_in_both=[t for t in before["missing"] if t in after["missing"]],
+    )
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest='command', required=True)
@@ -432,7 +454,13 @@ def main():
     p.add_argument('--input', required=True)
     p = sub.add_parser('attachments', help='只读核对各附件上的批注，不判断是否已修改')
     p.add_argument('--snapshot', required=True)
+    p = sub.add_parser('topic-diff', help='本地对照稿件和发布页的必带话题，不联网、不写评')
+    p.add_argument('--input', required=True)
     a = ap.parse_args()
+    if a.command == 'topic-diff':
+        data = json.loads(Path(a.input).read_text(encoding='utf-8'))
+        print(json.dumps(compare_topics(**data), ensure_ascii=False))
+        return
     if a.command == 'attachments':
         print(json.dumps(attachment_threads(json.loads(Path(a.snapshot).read_text(encoding='utf-8'))), ensure_ascii=False))
         return

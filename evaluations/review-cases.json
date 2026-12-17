@@ -2458,5 +2458,117 @@
     "expected": "按定位及本批范围判断，不按长相排除，不因出镜就自动通过。",
     "source_cases": [],
     "regression_reason": "提报范围、互动结果和附件版本的合成校准例"
+  },
+  {
+    "id": "cancel_listed",
+    "input": "明确取消后续某方向，表里还保留同名选项。",
+    "expected": "保留历史归类，停止后续安排。不能凭下拉项恢复。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "cancel_exception_expiry",
+    "input": "仅一条稿获准当天交，隔天仍在待交列表。",
+    "expected": "先查该单最新确认，不把限时例外顺延到次日。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "cancel_incidental",
+    "input": "一条出行稿有一个可能涉及停做能力的附带镜头。",
+    "expected": "查停做范围和实际镜头，必要时待核。不能靠换标题绕过，也不自动停掉整个出行方向。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "selector_not_script",
+    "input": "当期选号避开纯展示型账号，已定实拍作者这条获准只展示成品，要求均满足。",
+    "expected": "零意见通过。无需补全程出镜。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "ai_artist_identity",
+    "input": "作者真人讲解如何制作生成式插图。",
+    "expected": "按实际账号创作方式判断，不能凭讲解主题排除。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "specific_dropdown",
+    "input": "首屏没找到项目，全量选项中有对应名称。",
+    "expected": "用具体项目，另核呈现形式和展示端。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "history_goal",
+    "input": "拿一年的书单推断自己喜欢怎样的结局。",
+    "expected": "目标是偏好分析。资料跨度长不能单独证明需要年度回顾。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "retrospective_goal",
+    "input": "用同一书单按月份回顾今年阅读口味的变化。",
+    "expected": "归阶段回顾，核时间边界和真实变化。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "collection_goal",
+    "input": "把这些书按类型整理成一个可筛选的表。",
+    "expected": "核分类和可筛选结果，不能只给偏好结论。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "short_sequence_clean",
+    "input": "几段快速实拍，每段一句要求接真实结果，授权清楚且画面干净。",
+    "expected": "零意见通过。不强求增加层数、设备或长教程。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "sequence_history",
+    "input": "新任务开头带出上一条聊天里的私人地址。",
+    "expected": "从干净界面重录该段，保留本次操作和结果。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "pending_estimate",
+    "input": "画面仍在估价，口播说已经约到车。",
+    "expected": "把口播收回到看到估价，或换成可确认接单的画面。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "scheduled_message",
+    "input": "只拍到询问何时提醒，就说到点会主动出现。",
+    "expected": "按实际进度说在选时间。要展示按时送达，补设置成功和到点出现的消息。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "caption_gap_after",
+    "input": "同一作品要求不变，稿件话题都对，发布页有一个同音字。",
+    "expected": "仅标发布页该项不符，不归因于稿件。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "caption_gap_before",
+    "input": "同单稿件少一个话题，实际发布页按要求带齐。",
+    "expected": "发布话题通过。无需追改旧稿，不据此放行音画。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "caption_pair_unclear",
+    "input": "同名作者两次合作，看到一份脚本和另一条发布截图。",
+    "expected": "分开记录，不能推断已改、漏改或新出现的问题。",
+    "source_cases": [],
+    "regression_reason": "范围、任务结果与发布话题的合成校准例"
   }
 ]

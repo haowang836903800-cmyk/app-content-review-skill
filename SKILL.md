@@ -14,6 +14,8 @@ description: 根据豆包App／Peiyao项目的当期Brief、群内确认和历�
 
 若本机存在 `.private/campaign-rules.md`，匹配对应合作时读取其中的私有方向规则并回查源文；它不随公开包分发。没有该文件时从当前使用者有权访问的BF补齐，不凭公开包猜测未公开产品的要求。涉及内测、开白或保密排期，另读 `references/beta-campaign-review.md`。
 
+先追到本方向最新的明确回复。取消后续、停止接新、允许个别稿限时交付分别处理。核对选号限制和本单成片要求各自的范围。复核发布话题时按 references/update-workflow.md 的 topic-diff 分别记录草稿和发布页。
+
 遇到合并单元格、删除线或限时安排，先分清新提报、已下单和历史参考。按方向、端、日期查在用版本。当天的标题要求单独核，标题、界面原文和实际发布话题分别检查。
 
 审核PC工作场景先读 `references/pc-work-review.md`，按本单最新BF区分新提报、在途旧单、教程和成果展示。旧潜力合作另读 `references/potential-playbooks.md`，匹配当时版本和后续安排；不能把旧十二类玩法、优先级、端和话题直接套给已有新BF的提报。
