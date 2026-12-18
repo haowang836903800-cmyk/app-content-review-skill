@@ -340,4 +340,65 @@ class TopicComparisonTests(unittest.TestCase):
             self.assertEqual(path.read_text(encoding="utf-8"), payload)
 
 
+class TablePositionTests(unittest.TestCase):
+    def setUp(self):
+        self.xml = ('<table id="t"><thead><tr><th>方向</th><th>计划</th></tr></thead>'
+                    '<tbody><tr><td>甲</td><td><p id="a">三份</p></td></tr>'
+                    '<tr><td>乙</td><td><p id="b"><b>三份</b></p></td></tr></tbody></table>')
+        self.card = {"comment_id": "one", "quote": "三份", "extra": {"content_anchor_id": "b"}}
+
+    def locate(self, xml=None):
+        return r.table_comments(dict(raw_xml=xml or self.xml, comments_complete=True,
+                                     comments=[self.card]))
+
+    def test_repeat_value_uses_anchor_and_counts_header(self):
+        found = self.locate()["located"]
+        self.assertEqual(found, [dict(comment_id="one", row=3, column=2, table_id="t", block_id="b")])
+        self.assertNotIn("三份", str(found))
+
+    def test_no_quote_fallback(self):
+        self.card.pop("extra")
+        self.assertEqual(self.locate()["other_or_uncertain"], ["one"])
+        self.card["relation"] = {"relation": json.dumps({"block_ids": ["a", "b"]})}
+        self.assertFalse(self.locate()["located"])
+
+    def test_merged_and_uneven_tables(self):
+        for change in ['<td colspan="2">', '<td rowspan="2">', '<td></td><td>']:
+            self.assertFalse(self.locate(self.xml.replace("<td>甲", change + "甲"))["located"])
+
+    def test_full_width_title_above_regular_cells(self):
+        xml = self.xml.replace("<thead>", '<thead><tr><th colspan="2" id="h">标题</th></tr>')
+        self.assertEqual(self.locate(xml)["located"][0]["row"], 4)
+        self.card["extra"]["content_anchor_id"] = "h"
+        self.assertFalse(self.locate(xml)["located"])
+
+    def test_nested_or_deleted(self):
+        for wrapper in ["del", "table"]:
+            self.assertFalse(self.locate(f"<{wrapper}>{self.xml}</{wrapper}>")["located"])
+        self.assertFalse(self.locate(self.xml.replace('<p id="b">', '<del><p id="b">')
+                                     .replace('</b></p>', '</b></p></del>'))["located"])
+
+    def test_duplicate_ids_and_stale_relations(self):
+        self.assertFalse(self.locate(self.xml + '<p id="b"/>')["located"])
+        self.card["relation"] = {"content_deleted": True}
+        self.assertFalse(self.locate()["located"])
+
+    def test_incomplete_snapshot(self):
+        with self.assertRaises(ValueError):
+            r.table_comments({})
+        self.card["reply_list"] = {"has_more": True}
+        with self.assertRaises(ValueError):
+            self.locate()
+
+    def test_table_cli(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "snapshot.json"
+            data = json.dumps(dict(raw_xml=self.xml, comments_complete=True, comments=[self.card]))
+            p.write_text(data, encoding="utf-8")
+            with patch("sys.argv", ["review", "table-comments", "--snapshot", str(p)]), patch("builtins.print") as out:
+                r.main()
+            self.assertEqual(json.loads(out.call_args[0][0])["located"][0]["row"], 3)
+            self.assertEqual(p.read_text(encoding="utf-8"), data)
+
+
 if __name__=='__main__': unittest.main()

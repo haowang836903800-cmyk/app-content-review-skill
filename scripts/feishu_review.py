@@ -444,6 +444,74 @@ def compare_topics(required, draft, published, same_work=False):
     return result
 
 
+def table_comments(snap):
+    """Locate exact anchors in simple tables. Return positions only, never infer decisions."""
+    if snap.get("comments_complete") is not True or not isinstance(snap.get("comments"), list):
+        raise ValueError("请先读全批注")
+    root = ET.fromstring("<root>" + snap["raw_xml"] + "</root>")
+    counts = {}
+    for node in root.iter():
+        key = node.get("id")
+        if key:
+            counts[key] = counts.get(key, 0) + 1
+    positions = {}
+
+    def visit(node):
+        if node.tag == "del":
+            return
+        if node.tag != "table":
+            for child in node:
+                visit(child)
+            return
+        table_id = node.get("id")
+        if counts.get(table_id) != 1 or len(list(node.iter("table"))) != 1:
+            return
+        cells = ("td", "th")
+        if any(e.get("rowspan", "1") != "1" for e in node.iter() if e.tag in cells):
+            return
+        rows = []
+        for group in node:
+            if group.tag == "tr":
+                rows.append(group)
+            elif group.tag in ("thead", "tbody", "tfoot"):
+                if any(row.tag != "tr" for row in group):
+                    return
+                rows.extend(group)
+            elif group.tag not in ("colgroup", "caption", "col"):
+                return
+        if any(c.tag not in cells for r in rows for c in r):
+            return
+        # A full-width section title counts as a row but has no unique column.
+        width = max((len(row) for row in rows), default=0)
+        body = []
+        for y, row in enumerate(rows, 1):
+            if len(row) == 1 and width > 1 and row[0].get("colspan") == str(width):
+                continue
+            if len(row) != width or any(c.get("colspan", "1") != "1" for c in row):
+                return
+            body.append((y, row))
+        for y, row in body:
+            for x, cell in enumerate(row, 1):
+                deleted = {item for d in cell.iter("del") for item in d.iter()}
+                for item in cell.iter():
+                    key = item.get("id")
+                    if counts.get(key) == 1 and item not in deleted:
+                        positions[key] = dict(table_id=table_id, row=y, column=x, block_id=key)
+
+    visit(root)
+    located, other = [], []
+    for card in snap["comments"]:
+        if card.get("has_more") or (card.get("reply_list") or {}).get("has_more"):
+            raise ValueError("有回复尚未读全")
+        refs = anchor_ids(card)
+        anchor = next(iter(refs)) if len(refs) == 1 else None
+        if anchor in positions:
+            located.append(dict(comment_id=card["comment_id"], **positions[anchor]))
+        else:
+            other.append(card["comment_id"])
+    return {"located": located, "other_or_uncertain": other}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest='command', required=True)
@@ -456,7 +524,13 @@ def main():
     p.add_argument('--snapshot', required=True)
     p = sub.add_parser('topic-diff', help='本地对照稿件和发布页的必带话题，不联网、不写评')
     p.add_argument('--input', required=True)
+    p = sub.add_parser('table-comments', help='离线定位简单表格批注的行列，含表头')
+    p.add_argument('--snapshot', required=True)
     a = ap.parse_args()
+    if a.command == 'table-comments':
+        data = json.loads(Path(a.snapshot).read_text(encoding='utf-8'))
+        print(json.dumps(table_comments(data), ensure_ascii=False))
+        return
     if a.command == 'topic-diff':
         data = json.loads(Path(a.input).read_text(encoding='utf-8'))
         print(json.dumps(compare_topics(**data), ensure_ascii=False))

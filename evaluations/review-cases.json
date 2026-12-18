@@ -2570,5 +2570,117 @@
     "expected": "分开记录，不能推断已改、漏改或新出现的问题。",
     "source_cases": [],
     "regression_reason": "范围、任务结果与发布话题的合成校准例"
+  },
+  {
+    "id": "caption_empty_praise",
+    "input": "要求说清场景，配文只有“今天又被惊艳到了”，画面展示从书架记录找回绝版书。",
+    "expected": "建议把找回绝版书这件事写出来，语气可保留。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "caption_concrete_reaction",
+    "input": "配文“它竟然从我存过的书单里找到了那本蓝封面的书！”画面吻合，其他要求齐。",
+    "expected": "零意见通过。情绪不影响信息量。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "caption_old_struck",
+    "input": "旧句已划掉，下一段已准确写清谁做了什么，话题也齐。",
+    "expected": "核当前段落，不追改已经弃用的旧句。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "caption_specific_no_tags",
+    "input": "文案写明找回旧照片，上一版话题已齐，这一版漏掉一项必带话题。",
+    "expected": "只补缺少的那一项，不重写合格文案。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "sheet_quantity_anchor",
+    "input": "几行都是三个样品，一条增量建议只锚定第二种。",
+    "expected": "只记对应行的建议，复核总数和其他行是否另有确认。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "sheet_no_binding",
+    "input": "几行都是三件，只有相同引文，没有位置和上文。",
+    "expected": "待核对应单元格，不推断哪一行。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "units_capacity",
+    "input": "目标为八条片，已有五位作者准备拍。",
+    "expected": "人数与成片数分开，交付量未知，不能直接相减。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "trial_scope_only",
+    "input": "提案多项并列，后续只定两项先测，其他方向无明确停做要求。",
+    "expected": "记录测试优先级，旧单按原确认，未明细的暂停范围待核。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "read_sensor",
+    "input": "屏幕只有上次同步的室温，口播说刚远程调低了温度。",
+    "expected": "可说查到最近一次温度。要说已调低，补实际设定与反馈。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "result_before_checkout",
+    "input": "展示待支付卡片，字幕写已经付款。",
+    "expected": "收回到已生成待支付订单，不为拍摄要求真付费。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "ask_not_book",
+    "input": "电话只问到需要到店排队，后面拍到坐下吃饭。",
+    "expected": "如实讲问到排队规则。到店画面不能证明订座成功。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "review_after_initial_ok",
+    "input": "允许按要求改后发，稍后同一单又补了两处意见。",
+    "expected": "按时间复核同版后续意见，不把前面的回复当无条件放行。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "late_block_same_person",
+    "input": "一个平台作品后续被明确拦下，另一个同名作者的作品在别处上线。",
+    "expected": "分别按作品核对，前一条保留阻断，后一条不连带。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "privacy_crop",
+    "input": "屏幕上下大面积模糊，反馈影响观看，边栏有联系方式。",
+    "expected": "优先用干净窗口或重新构图，必要处局部保护，避免露出隐私。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "usable_steps",
+    "input": "来源已有授权，实拍打开清单选到目标，完成对应任务，台词和画面一致。",
+    "expected": "零意见通过，不强加更多场景或另一套流程。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "manual_step_in_loop",
+    "input": "浏览器仅能打开网页，后续需本人到手机确认，口播却说全程自动。",
+    "expected": "说清网页做到了哪一步，标明本人确认，不能承诺可直接操作手机。",
+    "source_cases": [],
+    "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
   }
 ]
