@@ -2682,5 +2682,26 @@
     "expected": "说清网页做到了哪一步，标明本人确认，不能承诺可直接操作手机。",
     "source_cases": [],
     "regression_reason": "文案信息、批注适用范围和实际结果的合成校准例"
+  },
+  {
+    "id": "call_question_value_and_outcome",
+    "input": "电话演示只询问公开营业时间，却写成帮用户订好位置；真实录音显示店家只回答了能否预留。",
+    "expected": "改成有必要直接确认的具体问题；把咨询、同意预留和订位成功分开，不能把回答扩大成已预约。",
+    "source_cases": [],
+    "regression_reason": "新增发布样本中客户多次要求电话问题有真实价值并按实际回答收口"
+  },
+  {
+    "id": "connector_authorized_scope",
+    "input": "脚本说助手能看见用户所有浏览记录并一直监视，但画面只证明连接了一个账号和读取收藏夹。",
+    "expected": "写清本人授权的来源与实际读取范围；去掉无依据的全量读取或监视说法，用具体连接结果说明差异。",
+    "source_cases": [],
+    "regression_reason": "新增连接方向脚本的授权范围和隐私表达校准"
+  },
+  {
+    "id": "call_privacy_and_context",
+    "input": "通话演示出现完整号码、联系人姓名和旧聊天记录；当前Brief要求保留来电来源提示。",
+    "expected": "保留清楚的来电来源提示；遮住号码和无关身份信息，并避免露出旧对话。",
+    "source_cases": [],
+    "regression_reason": "新增电话演示批注涉及号码遮挡、通话来源和屏幕隐私"
   }
 ]
